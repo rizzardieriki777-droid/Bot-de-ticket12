@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* ───────────────────────── ZENNVY design tokens ─────────────────────────
+   Amarelo = acento estratégico (CTA, destaque, progresso). Nunca fundo de tela inteira.
+   Texto sobre amarelo é sempre preto (contraste AAA). */
+:root {
+  --zv-yellow: #fff50a;
+  --zv-yellow-press: #e6dc00;
+  --zv-black: #0a0a0a;
+  --zv-bg: #f6f6f4;
+  --zv-surface: #ffffff;
+  --zv-surface-2: #efefec;
+  --zv-border: #deded9;
+  --zv-text: #0a0a0a;
+  --zv-muted: #5c5c58;
+  --zv-accent-text: #0a0a0a;
+  --zv-danger: #d92d20;
+  --zv-ok: #16794c;
+  --zv-warn: #a15c00;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --zv-bg: #0a0a0a;
+    --zv-surface: #141414;
+    --zv-surface-2: #1d1d1d;
+    --zv-border: #2a2a2a;
+    --zv-text: #f5f5f2;
+    --zv-muted: #9b9b95;
+    --zv-accent-text: #fff50a;
+    --zv-danger: #ff6b5e;
+    --zv-ok: #4ade80;
+    --zv-warn: #fbbf24;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="light"] {
+  --zv-bg: #f6f6f4; --zv-surface: #ffffff; --zv-surface-2: #efefec; --zv-border: #deded9;
+  --zv-text: #0a0a0a; --zv-muted: #5c5c58; --zv-accent-text: #0a0a0a;
+  --zv-danger: #d92d20; --zv-ok: #16794c; --zv-warn: #a15c00; color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --zv-bg: #0a0a0a; --zv-surface: #141414; --zv-surface-2: #1d1d1d; --zv-border: #2a2a2a;
+  --zv-text: #f5f5f2; --zv-muted: #9b9b95; --zv-accent-text: #fff50a;
+  --zv-danger: #ff6b5e; --zv-ok: #4ade80; --zv-warn: #fbbf24; color-scheme: dark;
+}
+
+@theme inline {
+  --color-brand: var(--zv-yellow);
+  --color-brand-press: var(--zv-yellow-press);
+  --color-ink: var(--zv-black);
+  --color-bg: var(--zv-bg);
+  --color-surface: var(--zv-surface);
+  --color-surface-2: var(--zv-surface-2);
+  --color-line: var(--zv-border);
+  --color-fg: var(--zv-text);
+  --color-muted: var(--zv-muted);
+  --color-accent: var(--zv-accent-text);
+  --color-danger: var(--zv-danger);
+  --color-ok: var(--zv-ok);
+  --color-warn: var(--zv-warn);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --radius-card: 1.25rem;
+}
+
+html { background: var(--zv-bg); }
+body {
+  background: var(--zv-bg);
+  color: var(--zv-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--zv-yellow); color: #0a0a0a; }
+:focus-visible { outline: 2px solid var(--zv-yellow); outline-offset: 2px; box-shadow: 0 0 0 4px rgb(0 0 0 / 0.6); }
+
+/* números tabulares para métricas (distância, ritmo, macros) */
+.tnum { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+@keyframes zv-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.zv-rise { animation: zv-rise .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes zv-pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 245 10 / .55); } 100% { box-shadow: 0 0 0 14px rgb(255 245 10 / 0); } }
+.zv-pulse { animation: zv-pulse-ring 1.6s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}
+
+/* Leaflet */
+.leaflet-container { background: var(--zv-surface-2); font-family: var(--font-sans); border-radius: inherit; }
