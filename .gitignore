@@ -11,3 +11,8 @@ next-env.d.ts
 # dados brutos de importação (grandes; gerados localmente)
 data/raw/
 data/*.ndjson
+
+# app standalone
+mobile/dist
+apk/
+android/local.properties

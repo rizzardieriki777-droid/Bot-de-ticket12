@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "plugins": [],
+    "types": ["vite/client"],
+    "paths": { "@/*": ["./src/*"], "next/link": ["./mobile/src/shims/link.tsx"] }
+  },
+  "include": ["mobile/src/**/*", "src/modules/**/*", "src/lib/dates.ts", "src/lib/form.ts", "src/components/**/*"],
+  "exclude": ["node_modules", "src/modules/**/actions.ts", "src/modules/**/diary-actions.ts", "src/modules/**/onboarding-actions.ts", "src/modules/**/consent-actions.ts", "src/modules/**/queries.ts", "src/components/**/*Form.tsx", "src/components/{auth,settings,body,diary,food,hydration,onboarding,recipes,shell,move/LiveTracker.tsx,move/TreadmillForm.tsx,move/DeleteActivity.tsx,move/DynamicMap.tsx}/**", "src/components/ui/ActionForm.tsx", "src/components/SetupRequired.tsx", "src/components/RangeTabs.tsx", "**/*.test.ts"]
+}

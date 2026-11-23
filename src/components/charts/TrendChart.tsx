@@ -11,7 +11,7 @@ export function TrendChart({ data, kind = "line", unit, goal, height = 180, deci
   const has = data.some((d) => d.value != null);
   if (!has) return <div className="grid place-items-center text-sm text-muted" style={{ height }}>Sem registros neste período.</div>;
   const color = "var(--zv-accent-text)";
-  const common = { data, margin: { top: 8, right: 8, left: -18, bottom: 0 } };
+  const common = { data, margin: { top: 8, right: 8, left: 0, bottom: 0 } };
   const axis = { tick: { fill: "var(--zv-muted)", fontSize: 11 }, axisLine: false, tickLine: false } as const;
   const fmt = (v: unknown) => (typeof v === "number" ? v.toLocaleString("pt-BR", { maximumFractionDigits: decimals }) : "—");
   const tip = (
@@ -30,7 +30,7 @@ export function TrendChart({ data, kind = "line", unit, goal, height = 180, deci
           <BarChart {...common}>
             <CartesianGrid stroke="var(--zv-border)" vertical={false} />
             <XAxis dataKey="label" {...axis} interval="preserveStartEnd" minTickGap={18} />
-            <YAxis {...axis} width={44} />
+            <YAxis {...axis} width={42} />
             {tip}
             {goal ? <ReferenceLine y={goal} stroke="var(--zv-muted)" strokeDasharray="4 4" /> : null}
             <Bar dataKey="value" fill={color} radius={[6, 6, 0, 0]} maxBarSize={22} />
@@ -39,7 +39,7 @@ export function TrendChart({ data, kind = "line", unit, goal, height = 180, deci
           <LineChart {...common}>
             <CartesianGrid stroke="var(--zv-border)" vertical={false} />
             <XAxis dataKey="label" {...axis} interval="preserveStartEnd" minTickGap={18} />
-            <YAxis {...axis} width={44} domain={domainPadding ? ["dataMin - 1", "dataMax + 1"] : undefined} />
+            <YAxis {...axis} width={42} domain={domainPadding ? ["dataMin - 1", "dataMax + 1"] : undefined} />
             {tip}
             {goal ? <ReferenceLine y={goal} stroke="var(--zv-muted)" strokeDasharray="4 4" /> : null}
             <Line type="monotone" dataKey="value" stroke={color} strokeWidth={3} dot={{ r: 3, fill: color }} connectNulls activeDot={{ r: 5 }} />

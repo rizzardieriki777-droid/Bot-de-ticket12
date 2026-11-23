@@ -8,14 +8,17 @@ import { Card, PageHeader, SectionTitle } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 import { getTodayConsumed, getUserContext } from "@/lib/context";
 import { getFood } from "@/modules/foods/queries";
+import { MEAL_SLOTS } from "@/modules/nutrition/types";
 import { CONFIDENCE_LABEL, SOURCE_LABEL, nutrientsOf } from "@/modules/foods/types";
 
 export const metadata: Metadata = { title: "Alimento" };
 
 const f1 = (v: number | null, d = 1) => (v == null ? "—" : Number(v).toLocaleString("pt-BR", { maximumFractionDigits: d }));
 
-export default async function FoodDetail({ params }: { params: Promise<{ id: string }> }) {
+export default async function FoodDetail({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ meal?: string }> }) {
   const { id } = await params;
+  const mealParam = (await searchParams).meal;
+  const initialMeal = MEAL_SLOTS.find((m) => m.id === mealParam)?.id;
   if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
   const { supabase, user, today, goals } = await getUserContext();
   const food = await getFood(supabase, id);
@@ -55,7 +58,7 @@ export default async function FoodDetail({ params }: { params: Promise<{ id: str
         <div className="space-y-4 lg:col-span-3">
           <Card>
             <SectionTitle>Quanto você vai consumir?</SectionTitle>
-            <PortionSimulator foodId={food.id} per100={n} unit={u} servingG={serving} goals={goals} consumed={consumed} today={today} />
+            <PortionSimulator foodId={food.id} per100={n} unit={u} servingG={serving} goals={goals} consumed={consumed} today={today} initialMeal={initialMeal} />
           </Card>
           {food.ingredients_text && <Card><SectionTitle>Ingredientes</SectionTitle><p className="text-sm leading-relaxed text-muted">{food.ingredients_text}</p></Card>}
           <Card>

@@ -1,0 +1,1 @@
+export const FOOD_CATEGORIES_LIST = ["Bebidas", "Laticínios", "Cereais, pães e massas", "Snacks e doces", "Carnes, ovos e peixes", "Frutas, legumes e vegetais", "Molhos, óleos e condimentos", "Refeições e congelados", "Suplementos"];

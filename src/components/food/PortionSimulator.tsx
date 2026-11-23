@@ -12,11 +12,11 @@ import { ProgressBar } from "@/components/ui/Progress";
 const defaultMeal = (): MealSlot => { const h = new Date().getHours(); return h < 10 ? "breakfast" : h < 12 ? "morning_snack" : h < 15 ? "lunch" : h < 18 ? "afternoon_snack" : h < 22 ? "dinner" : "supper"; };
 const pct = (n: number | null) => (n == null ? "—" : `${n}%`);
 
-export function PortionSimulator({ foodId, per100, unit, servingG, goals, consumed, today, extra }: {
-  foodId: string; per100: NutrientsPer100g; unit: "g" | "ml"; servingG: number | null; goals: NutritionGoals | null; consumed: Macros; today: string; extra?: React.ReactNode;
+export function PortionSimulator({ foodId, per100, unit, servingG, goals, consumed, today, extra, initialMeal }: {
+  initialMeal?: MealSlot; foodId: string; per100: NutrientsPer100g; unit: "g" | "ml"; servingG: number | null; goals: NutritionGoals | null; consumed: Macros; today: string; extra?: React.ReactNode;
 }) {
   const [grams, setGrams] = useState(servingG ?? 100);
-  const [meal, setMeal] = useState<MealSlot>(defaultMeal);
+  const [meal, setMeal] = useState<MealSlot>(initialMeal ?? defaultMeal);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
 

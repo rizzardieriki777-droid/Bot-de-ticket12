@@ -1,0 +1,3 @@
+html, body, #root { min-height: 100dvh; }
+body { overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent; padding-top: env(safe-area-inset-top); }
+:root { --font-geist-sans: system-ui; --font-geist-mono: ui-monospace; }

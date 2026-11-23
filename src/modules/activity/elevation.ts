@@ -64,7 +64,7 @@ const MAX_ALT_ACCURACY_M = 15;
  * modelo digital de elevação (`dem`, uma altitude por ponto) quando fornecido; senão, sem dado.
  * Nunca devolve 0 inventado: sem dados → null.
  */
-export function computeElevation(points: ElevationInput[], dem?: (number | null)[] | null): ElevationResult {
+export function computeElevation(points: readonly ElevationInput[], dem?: (number | null)[] | null): ElevationResult {
   const gpsAlts = points.map((p) => p.alt);
   const withAlt = points.filter((p) => p.alt != null);
   const goodAcc = withAlt.filter((p) => p.altAccuracy == null || p.altAccuracy <= MAX_ALT_ACCURACY_M);
