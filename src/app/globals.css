@@ -1,54 +1,66 @@
 @import "tailwindcss";
+@source "../../mobile/src";
 
-/* ───────────────────────── ZENNVY design tokens ─────────────────────────
-   Amarelo = acento estratégico (CTA, destaque, progresso). Nunca fundo de tela inteira.
-   Texto sobre amarelo é sempre preto (contraste AAA). */
+/* ───────────────────────── ZENNVY · sistema de design "Aurora" ─────────────────────────
+   Base azul-meia-noite; gradiente de marca índigo→violeta→rosa; uma cor por área do app:
+   Move = menta · Food = tangerina · Água = céu · Corpo = violeta · IA = rosa.
+   Texto sobre superfícies de marca é sempre branco (contraste ≥ 4,5:1 nos tons usados). */
 :root {
-  --zv-yellow: #fff50a;
-  --zv-yellow-press: #e6dc00;
-  --zv-black: #0a0a0a;
-  --zv-bg: #f6f6f4;
+  --zv-brand: #6d5cff;
+  --zv-grad: linear-gradient(135deg, #5b5bf6 0%, #8b5cf6 52%, #d946ef 100%);
+  --zv-grad-soft: linear-gradient(135deg, rgb(91 91 246 / .16), rgb(217 70 239 / .16));
+  --zv-bg: #f3f5ff;
   --zv-surface: #ffffff;
-  --zv-surface-2: #efefec;
-  --zv-border: #deded9;
-  --zv-text: #0a0a0a;
-  --zv-muted: #5c5c58;
-  --zv-accent-text: #0a0a0a;
+  --zv-surface-2: #e9edfc;
+  --zv-border: #d6dcf3;
+  --zv-text: #0a1030;
+  --zv-muted: #566191;
+  --zv-accent-text: #4f46e5;
+  --zv-chart: #5b5bf6;
   --zv-danger: #d92d20;
-  --zv-ok: #16794c;
+  --zv-ok: #0f9d6b;
   --zv-warn: #a15c00;
+  --c-move: #0fb27f;
+  --c-food: #f06a1d;
+  --c-water: #0284c7;
+  --c-body: #7c5cf0;
+  --c-ai: #db2777;
+  --zv-shadow: 0 10px 30px -12px rgb(40 50 120 / .25);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --zv-bg: #0a0a0a;
-    --zv-surface: #141414;
-    --zv-surface-2: #1d1d1d;
-    --zv-border: #2a2a2a;
-    --zv-text: #f5f5f2;
-    --zv-muted: #9b9b95;
-    --zv-accent-text: #fff50a;
-    --zv-danger: #ff6b5e;
-    --zv-ok: #4ade80;
-    --zv-warn: #fbbf24;
-    color-scheme: dark;
-  }
-}
-:root[data-theme="light"] {
-  --zv-bg: #f6f6f4; --zv-surface: #ffffff; --zv-surface-2: #efefec; --zv-border: #deded9;
-  --zv-text: #0a0a0a; --zv-muted: #5c5c58; --zv-accent-text: #0a0a0a;
-  --zv-danger: #d92d20; --zv-ok: #16794c; --zv-warn: #a15c00; color-scheme: light;
-}
 :root[data-theme="dark"] {
-  --zv-bg: #0a0a0a; --zv-surface: #141414; --zv-surface-2: #1d1d1d; --zv-border: #2a2a2a;
-  --zv-text: #f5f5f2; --zv-muted: #9b9b95; --zv-accent-text: #fff50a;
-  --zv-danger: #ff6b5e; --zv-ok: #4ade80; --zv-warn: #fbbf24; color-scheme: dark;
+  --zv-bg: #070b19;
+  --zv-surface: #101730;
+  --zv-surface-2: #18214a;
+  --zv-border: #242f5e;
+  --zv-text: #eff2ff;
+  --zv-muted: #8f9cc8;
+  --zv-accent-text: #a5b0ff;
+  --zv-chart: #8e8bff;
+  --zv-danger: #ff7a6e;
+  --zv-ok: #34d399;
+  --zv-warn: #fbbf24;
+  --c-move: #2ee6a6;
+  --c-food: #ff9254;
+  --c-water: #46c4fb;
+  --c-body: #b39dff;
+  --c-ai: #ff7ab8;
+  --zv-shadow: 0 16px 40px -18px rgb(0 0 0 / .7);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zv-bg: #070b19; --zv-surface: #101730; --zv-surface-2: #18214a; --zv-border: #242f5e;
+    --zv-text: #eff2ff; --zv-muted: #8f9cc8; --zv-accent-text: #a5b0ff; --zv-chart: #8e8bff;
+    --zv-danger: #ff7a6e; --zv-ok: #34d399; --zv-warn: #fbbf24;
+    --c-move: #2ee6a6; --c-food: #ff9254; --c-water: #46c4fb; --c-body: #b39dff; --c-ai: #ff7ab8;
+    --zv-shadow: 0 16px 40px -18px rgb(0 0 0 / .7); color-scheme: dark;
+  }
 }
 
 @theme inline {
-  --color-brand: var(--zv-yellow);
-  --color-brand-press: var(--zv-yellow-press);
-  --color-ink: var(--zv-black);
+  --color-brand: var(--zv-brand);
+  --color-ink: #060914;
   --color-bg: var(--zv-bg);
   --color-surface: var(--zv-surface);
   --color-surface-2: var(--zv-surface-2);
@@ -59,10 +71,19 @@
   --color-danger: var(--zv-danger);
   --color-ok: var(--zv-ok);
   --color-warn: var(--zv-warn);
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-move: var(--c-move);
+  --color-food: var(--c-food);
+  --color-water: var(--c-water);
+  --color-body: var(--c-body);
+  --color-ai: var(--c-ai);
+  --font-sans: var(--font-geist-sans), "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
-  --radius-card: 1.25rem;
+  --radius-card: 1.5rem;
 }
+
+/* superfícies de marca: gradiente + texto branco (vence utilitários de cor) */
+.bg-brand { background-image: var(--zv-grad); color: #fff; }
+.text-ink.bg-brand, .bg-brand .text-ink { color: #fff; }
 
 html { background: var(--zv-bg); }
 body {
@@ -71,21 +92,65 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
 }
-::selection { background: var(--zv-yellow); color: #0a0a0a; }
-:focus-visible { outline: 2px solid var(--zv-yellow); outline-offset: 2px; box-shadow: 0 0 0 4px rgb(0 0 0 / 0.6); }
+::selection { background: #8b5cf6; color: #fff; }
+:focus-visible { outline: 2px solid var(--zv-accent-text); outline-offset: 2px; }
 
-/* números tabulares para métricas (distância, ritmo, macros) */
-.tnum { font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.tnum { font-variant-numeric: tabular-nums; letter-spacing: -0.025em; }
 
-@keyframes zv-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-.zv-rise { animation: zv-rise .45s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes zv-pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(255 245 10 / .55); } 100% { box-shadow: 0 0 0 14px rgb(255 245 10 / 0); } }
+/* ── malha de cor e vidro ── */
+.mesh {
+  background:
+    radial-gradient(70% 90% at 0% 0%, rgb(99 102 241 / .55), transparent 62%),
+    radial-gradient(60% 80% at 100% 10%, rgb(217 70 239 / .38), transparent 62%),
+    radial-gradient(70% 70% at 50% 120%, rgb(34 211 238 / .30), transparent 62%),
+    var(--zv-surface);
+}
+.glass {
+  background: color-mix(in srgb, var(--zv-surface) 62%, transparent);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid color-mix(in srgb, var(--zv-border) 80%, transparent);
+}
+.card-lift { transition: transform .25s cubic-bezier(.2,.7,.2,1), box-shadow .25s, border-color .25s; }
+.card-lift:active { transform: scale(.98); }
+@media (hover: hover) { .card-lift:hover { transform: translateY(-2px); box-shadow: var(--zv-shadow); border-color: color-mix(in srgb, var(--zv-accent-text) 45%, var(--zv-border)); } }
+
+/* ── animações ── */
+@keyframes zv-rise { from { opacity: 0; transform: translateY(14px) scale(.985); } to { opacity: 1; transform: none; } }
+.zv-rise { animation: zv-rise .55s cubic-bezier(.2,.7,.2,1) both; }
+.zv-stagger > * { animation: zv-rise .6s cubic-bezier(.2,.7,.2,1) both; }
+.zv-stagger > *:nth-child(1) { animation-delay: .02s } .zv-stagger > *:nth-child(2) { animation-delay: .08s }
+.zv-stagger > *:nth-child(3) { animation-delay: .14s } .zv-stagger > *:nth-child(4) { animation-delay: .20s }
+.zv-stagger > *:nth-child(5) { animation-delay: .26s } .zv-stagger > *:nth-child(6) { animation-delay: .32s }
+.zv-stagger > *:nth-child(7) { animation-delay: .38s } .zv-stagger > *:nth-child(n+8) { animation-delay: .44s }
+@keyframes zv-pop { 0% { transform: scale(.6); opacity: 0 } 60% { transform: scale(1.08) } 100% { transform: scale(1); opacity: 1 } }
+.zv-pop { animation: zv-pop .45s cubic-bezier(.2,.9,.3,1.2) both; }
+@keyframes zv-shimmer { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+.zv-skeleton { background: linear-gradient(90deg, var(--zv-surface-2) 25%, color-mix(in srgb, var(--zv-surface-2) 55%, var(--zv-text) 10%) 50%, var(--zv-surface-2) 75%); background-size: 200% 100%; animation: zv-shimmer 1.4s linear infinite; }
+@keyframes zv-pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-move) 60%, transparent); } 100% { box-shadow: 0 0 0 16px transparent; } }
 .zv-pulse { animation: zv-pulse-ring 1.6s ease-out infinite; }
+@keyframes zv-float { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-6px) } }
+.zv-float { animation: zv-float 5s ease-in-out infinite; }
+@keyframes zv-wave { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.zv-wave { animation: zv-wave 6s linear infinite; }
+.zv-wave-slow { animation: zv-wave 10s linear infinite reverse; }
+@keyframes zv-blink { 0%, 80%, 100% { opacity: .25; transform: translateY(0) } 40% { opacity: 1; transform: translateY(-3px) } }
+.zv-dot { animation: zv-blink 1.2s infinite; }
+@keyframes zv-draw { from { stroke-dashoffset: var(--len, 400) } to { stroke-dashoffset: 0 } }
+@keyframes zv-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+.zv-grow { transform-origin: left; animation: zv-grow .9s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes zv-aurora { 0%, 100% { background-position: 0% 50% } 50% { background-position: 100% 50% } }
+.zv-aurora { background-size: 200% 200%; animation: zv-aurora 10s ease infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }
 
 /* Leaflet */
 .leaflet-container { background: var(--zv-surface-2); font-family: var(--font-sans); border-radius: inherit; }
+
+/* mapa escuro: inverte os tiles claros do OSM no tema escuro */
+:root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(200deg) brightness(.92) contrast(.9) saturate(.7); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tile-pane { filter: invert(1) hue-rotate(200deg) brightness(.92) contrast(.9) saturate(.7); } }

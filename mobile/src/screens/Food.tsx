@@ -16,14 +16,15 @@ import { db, localDate } from "../db";
 import { addFoodEntry, consumed } from "../lib/data";
 import { browseFoods, invalidateFoodCache, searchFoods } from "../lib/search";
 import { BarcodeBox } from "../components/BarcodeBox";
+import { Chip } from "../ui";
 import { useEntries, useProfile } from "../lib/hooks";
 
 function FoodCard({ f }: { f: Food }) {
   return (
-    <Link to={`/food/${f.id}`} className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-3">
-      <div className="size-14 shrink-0 overflow-hidden rounded-xl bg-white">{f.image_url && <img src={f.image_url} alt="" loading="lazy" className="size-full object-contain" />}</div>
-      <div className="min-w-0 flex-1"><p className="truncate font-semibold">{f.name}</p><p className="truncate text-xs text-muted">{[f.brand, f.category].filter(Boolean).join(" · ") || "—"}</p><p className="text-[11px] text-muted">{CONFIDENCE_LABEL[f.confidence]}</p></div>
-      <div className="text-right"><p className="tnum text-lg font-black">{f.kcal_100g != null ? Math.round(f.kcal_100g) : "—"}</p><p className="text-[10px] font-bold uppercase text-muted">kcal/100{f.per_unit}</p></div>
+    <Link to={`/food/${f.id}`} className="card-lift flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
+      <div className="relative aspect-[4/3] bg-white">{f.image_url ? <img src={f.image_url} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-3" /> : <div className="grid size-full place-items-center text-3xl">🥫</div>}
+        <span className="absolute bottom-2 right-2 rounded-full px-2.5 py-1 text-[11px] font-black text-[#06101f]" style={{ background: "var(--c-food)" }}>{f.kcal_100g != null ? Math.round(f.kcal_100g) : "—"} kcal</span></div>
+      <div className="min-w-0 p-3"><p className="line-clamp-2 text-sm font-bold leading-snug">{f.name}</p><p className="mt-0.5 truncate text-xs text-muted">{f.brand ?? f.category ?? "—"}</p></div>
     </Link>
   );
 }
@@ -36,12 +37,12 @@ export function FoodList() {
   async function run(e?: React.FormEvent) { e?.preventDefault(); if (q.trim().length < 2) return; setSearched(true); setList(await searchFoods(q, cat)); }
   return (
     <div className="space-y-4">
-      <PageHeader title="Zennvy Food" subtitle={`${total.toLocaleString("pt-BR")} produtos no seu aparelho, com fonte e data de cada dado.`} action={<Link to="/food/new" className="rounded-full border border-line px-4 py-2 text-sm font-semibold">Cadastrar</Link>} />
+      <header className="flex items-end justify-between gap-3"><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">Zennvy Food</p><h1 className="mt-1 text-[2rem] font-black leading-none tracking-tight">Biblioteca<br />nutricional</h1><p className="mt-2 text-sm text-muted">{total.toLocaleString("pt-BR")} produtos · fonte e data em cada dado</p></div><Link to="/food/new" className="bg-brand whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold shadow-[0_8px_20px_-8px_rgb(139_92_246/.9)] active:scale-95 transition">+ Cadastrar</Link></header>
       <Card className="space-y-3"><form className="flex gap-2" onSubmit={run}><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nome ou marca (ex.: aveia, Nestlé)" aria-label="Buscar alimento" /><Button type="submit">Buscar</Button></form>
         <BarcodeBox />
-        <div className="flex flex-wrap gap-1.5"><button onClick={() => { setCat(null); }} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${!cat ? "border-transparent bg-brand text-ink" : "border-line text-muted"}`}>Todas</button>{FOOD_CATEGORIES_LIST.map((c) => <button key={c} onClick={() => { setCat(c); }} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${cat === c ? "border-transparent bg-brand text-ink" : "border-line text-muted"}`}>{c}</button>)}</div></Card>
+        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"><Chip active={!cat} onClick={() => setCat(null)}>Todas</Chip>{FOOD_CATEGORIES_LIST.map((c) => <Chip key={c} active={cat === c} color="var(--c-food)" onClick={() => setCat(c)}>{c}</Chip>)}</div></Card>
       <SectionTitle>{searched ? `Resultados para “${q}”` : "Em destaque"}</SectionTitle>
-      {list.length === 0 ? <EmptyState title={searched ? "Nada encontrado" : "Sem itens"} description="Busque pelo código de barras (consulta o Open Food Facts quando há internet) ou cadastre a partir da embalagem." /> : <div className="grid gap-2">{list.map((f) => <FoodCard key={f.id} f={f} />)}</div>}
+      {list.length === 0 ? <EmptyState title={searched ? "Nada encontrado" : "Sem itens"} description="Busque pelo código de barras (consulta o Open Food Facts quando há internet) ou cadastre a partir da embalagem." /> : <div className="zv-stagger grid grid-cols-2 gap-3">{list.map((f) => <FoodCard key={f.id} f={f} />)}</div>}
       <p className="text-xs text-muted">Dados: Open Food Facts (ODbL) e cadastros seus. Podem conter erros — confira a embalagem.</p>
     </div>
   );
@@ -74,7 +75,7 @@ export function FoodDetail() {
       <Card>
         <SectionTitle>Quanto você vai consumir?</SectionTitle>
         <div className="mb-3 flex flex-wrap items-end gap-3"><label className="block"><span className="mb-1.5 block text-sm font-semibold">Quantidade ({u})</span><Input type="number" inputMode="decimal" min={1} max={5000} step="any" value={g || ""} onChange={(e) => setGrams(Number(e.target.value))} className="w-32" /></label>
-          <div className="flex flex-wrap gap-1.5">{presets.map((p) => <button key={p.label} type="button" onClick={() => setGrams(p.grams)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${g === p.grams ? "border-transparent bg-brand text-ink" : "border-line text-muted"}`}>{p.label}</button>)}</div></div>
+          <div className="flex flex-wrap gap-1.5">{presets.map((p) => <button key={p.label} type="button" onClick={() => setGrams(p.grams)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${g === p.grams ? "border-transparent bg-brand" : "border-line text-muted"}`}>{p.label}</button>)}</div></div>
         <div className="grid grid-cols-2 gap-3">{([["Calorias", current.macros.kcal, "kcal", share.kcal], ["Proteínas", current.macros.protein, "g", share.protein], ["Carboidratos", current.macros.carbs, "g", share.carbs], ["Gorduras", current.macros.fat, "g", share.fat]] as const).map(([l, v, un, s]) => (<div key={l} className="rounded-xl bg-surface-2 p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</p><p className="tnum mt-1 text-2xl font-black">{v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}<span className="ml-1 text-xs text-muted">{un}</span></p><p className="text-[11px] text-muted">{goals ? `${s ?? "—"}% da meta diária` : "sem meta"}</p>{goals && s != null && <ProgressBar value={s} max={100} className="mt-1.5 h-1" label={l} />}</div>))}</div>
         {current.missing.length > 0 && <Notice kind="warn" className="mt-3">A fonte não informa: {current.missing.join(", ")} (contados como 0).</Notice>}
         <div className="mt-4 rounded-xl border border-line p-3"><div className="mb-2 flex items-center gap-2"><b className="text-sm">Simulação de cenários</b><EstimateBadge>Simulação, não prescrição</EstimateBadge></div>

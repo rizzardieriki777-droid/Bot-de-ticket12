@@ -47,7 +47,7 @@ export function PortionSimulator({ foodId, per100, unit, servingG, goals, consum
         </label>
         <div className="flex flex-wrap gap-1.5">
           {presets.map((p) => (
-            <button key={p.label} type="button" onClick={() => setGrams(p.grams)} className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${grams === p.grams ? "border-transparent bg-brand text-ink" : "border-line text-muted hover:text-fg"}`}>{p.label}</button>
+            <button key={p.label} type="button" onClick={() => setGrams(p.grams)} className={`rounded-full border px-3 py-1.5 text-xs font-bold transition ${grams === p.grams ? "border-transparent bg-brand" : "border-line text-muted hover:text-fg"}`}>{p.label}</button>
           ))}
         </div>
       </div>

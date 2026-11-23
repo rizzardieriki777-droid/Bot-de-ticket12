@@ -6,10 +6,10 @@ type Variant = "primary" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition active:scale-[.98] disabled:opacity-50 disabled:pointer-events-none select-none";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition duration-200 active:scale-[.97] disabled:opacity-50 disabled:pointer-events-none select-none";
 const variants: Record<Variant, string> = {
-  primary: "bg-brand text-ink hover:bg-brand-press",
-  secondary: "bg-surface-2 text-fg border border-line hover:border-fg/30",
+  primary: "bg-brand text-white shadow-[0_10px_26px_-10px_rgb(139_92_246/.9)] hover:brightness-110",
+  secondary: "bg-surface-2 text-fg border border-line hover:border-accent/50",
   ghost: "text-fg hover:bg-surface-2",
   danger: "bg-danger/10 text-danger border border-danger/40 hover:bg-danger/20",
 };

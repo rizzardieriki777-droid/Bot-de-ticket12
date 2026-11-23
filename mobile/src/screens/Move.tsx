@@ -2,6 +2,7 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Footprints, Gauge, PersonStanding } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
+import { AccentIcon, PhotoCard } from "../ui";
 import { BigMetrics, SplitsTable } from "@/components/move/SummaryView";
 import { Button } from "@/components/ui/Button";
 import { Card, EmptyState, PageHeader, SectionTitle, Stat } from "@/components/ui/Card";
@@ -18,7 +19,11 @@ import { useProfile } from "../lib/hooks";
 import { LiveTracker } from "../components/LiveTracker";
 import { RouteMap } from "../components/LazyMap";
 
-const MODES = [{ to: "/move/run", label: "Corrida", desc: "GPS, ritmo, parciais e elevação ao vivo.", icon: PersonStanding }, { to: "/move/walk", label: "Caminhada", desc: "Distância, passo e subidas.", icon: Footprints }, { to: "/move/treadmill", label: "Esteira", desc: "Sem GPS: distância, tempo e inclinação.", icon: Gauge }];
+const MODES = [
+  { to: "/move/run", label: "Corrida", desc: "GPS, ritmo, parciais e elevação ao vivo", img: "run", icon: PersonStanding, tint: "from-emerald-400/50 to-cyan-500/50" },
+  { to: "/move/walk", label: "Caminhada", desc: "Distância, passo e subidas", img: "walk", icon: Footprints, tint: "from-sky-400/50 to-indigo-500/50" },
+  { to: "/move/treadmill", label: "Esteira", desc: "Sem GPS: distância, tempo e inclinação", img: "treadmill", icon: Gauge, tint: "from-fuchsia-500/50 to-orange-400/50" },
+];
 
 async function records(type: ActivityType) {
   const all = (await db.activities.where("type").equals(type).toArray());
@@ -32,10 +37,10 @@ export function MoveHub() {
   const weekStart = addDays(localDate(), -6); const week = acts.filter((a) => a.started_at.slice(0, 10) >= weekStart); const km = week.reduce((s, a) => s + Number(a.distance_m), 0);
   return (
     <div className="space-y-4"><PageHeader title="Zennvy Move" subtitle="Escolha a modalidade." />
-      <div className="grid gap-3">{MODES.map(({ to, label, desc, icon: Icon }) => <Link key={to} to={to} className="flex items-center gap-4 rounded-card border border-line bg-surface p-5"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-brand text-ink"><Icon className="size-6" aria-hidden /></span><span><span className="block text-xl font-black">{label}</span><span className="text-sm text-muted">{desc}</span></span></Link>)}</div>
-      <Card><SectionTitle>Últimos 7 dias</SectionTitle><p className="tnum text-4xl font-black">{formatKm(km)}<span className="ml-1 text-lg text-muted">km</span></p><p className="text-sm text-muted">{week.length} atividade{week.length === 1 ? "" : "s"}</p></Card>
+      <div className="zv-stagger grid gap-3">{MODES.map(({ to, label, desc, img, icon: Icon, tint }) => <Link key={to} to={to}><PhotoCard name={img} tint={tint} className="h-40"><div className="flex items-end justify-between gap-3"><div><span className="text-2xl font-black drop-shadow">{label}</span><p className="text-sm text-white/85">{desc}</p></div><span className="bg-brand grid size-12 shrink-0 place-items-center rounded-2xl"><Icon className="size-6" aria-hidden /></span></div></PhotoCard></Link>)}</div>
+      <Card><SectionTitle>Últimos 7 dias</SectionTitle><p className="tnum text-5xl font-black" style={{ color: "var(--c-move)" }}>{formatKm(km)}<span className="ml-1 text-lg text-muted">km</span></p><p className="text-sm text-muted">{week.length} atividade{week.length === 1 ? "" : "s"}</p></Card>
       <Card><SectionTitle>Recordes pessoais</SectionTitle>{!rr?.longestM && !rw?.longestM ? <p className="text-sm text-muted">Aparecem após a primeira atividade salva.</p> : <dl className="grid grid-cols-2 gap-4 text-sm">{([["Maior corrida", rr?.longestM != null ? `${formatKm(rr.longestM)} km` : "—"], ["Melhor ritmo médio (≥ 1 km)", rr?.bestAvgPace != null ? `${formatPace(rr.bestAvgPace)} /km` : "—"], ["Melhor km (corrida)", rr?.bestKmPace != null ? `${formatPace(rr.bestKmPace)} /km` : "—"], ["Maior caminhada", rw?.longestM != null ? `${formatKm(rw.longestM)} km` : "—"]] as const).map(([k, v]) => <div key={k}><dt className="text-[11px] font-bold uppercase leading-tight text-muted">{k}</dt><dd className="tnum mt-1 text-xl font-black">{v}</dd></div>)}</dl>}</Card>
-      <Card><SectionTitle>Histórico</SectionTitle>{acts.length === 0 ? <EmptyState title="Nenhuma atividade salva" /> : <ul className="divide-y divide-line">{acts.map((a) => <li key={a.id}><Link to={`/move/activity/${a.id}`} className="flex items-center justify-between gap-4 py-3"><div><p className="font-semibold">{TYPE_ACT[a.type]}</p><p className="text-xs text-muted">{new Date(a.started_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · {formatDuration(a.duration_s)}{a.source === "manual" ? " · manual" : ""}</p></div><div className="text-right"><p className="tnum text-lg font-black">{formatKm(Number(a.distance_m))} <span className="text-xs text-muted">km</span></p><p className="tnum text-xs text-muted">{formatPace(a.avg_pace_s_per_km != null ? Number(a.avg_pace_s_per_km) : null)} /km{a.kcal_estimated != null ? ` · ~${a.kcal_estimated} kcal` : ""}</p></div></Link></li>)}</ul>}</Card>
+      <Card><SectionTitle>Histórico</SectionTitle>{acts.length === 0 ? <EmptyState title="Nenhuma atividade salva" /> : <ul className="divide-y divide-line">{acts.map((a) => <li key={a.id}><Link to={`/move/activity/${a.id}`} className="flex items-center gap-3 py-3"><AccentIcon icon={a.type === "walk" ? Footprints : a.type === "treadmill" ? Gauge : PersonStanding} color="var(--c-move)" /><div className="flex-1"><p className="font-semibold">{TYPE_ACT[a.type]}</p><p className="text-xs text-muted">{new Date(a.started_at).toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" })} · {formatDuration(a.duration_s)}{a.source === "manual" ? " · manual" : ""}</p></div><div className="text-right"><p className="tnum text-lg font-black">{formatKm(Number(a.distance_m))} <span className="text-xs text-muted">km</span></p><p className="tnum text-xs text-muted">{formatPace(a.avg_pace_s_per_km != null ? Number(a.avg_pace_s_per_km) : null)} /km{a.kcal_estimated != null ? ` · ~${a.kcal_estimated} kcal` : ""}</p></div></Link></li>)}</ul>}</Card>
     </div>
   );
 }

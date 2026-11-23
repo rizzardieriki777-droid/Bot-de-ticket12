@@ -7,7 +7,7 @@ export function RangeTabs({ base, current, options }: { base: string; current: n
       {options.map((o) => (
         <Link
           key={o.days} role="tab" aria-selected={o.days === current} href={`${base}?range=${o.days}`} scroll={false}
-          className={clsx("rounded-full px-3.5 py-1.5 text-xs font-bold transition", o.days === current ? "bg-brand text-ink" : "text-muted hover:text-fg")}
+          className={clsx("rounded-full px-3.5 py-1.5 text-xs font-bold transition", o.days === current ? "bg-brand" : "text-muted hover:text-fg")}
         >{o.label}</Link>
       ))}
     </div>

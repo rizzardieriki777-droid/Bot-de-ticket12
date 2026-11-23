@@ -1,12 +1,14 @@
 import { useLiveQuery } from "dexie-react-hooks";
-import { Check, Plus, Star, Trash2 } from "lucide-react";
+import { Apple, Check, Coffee, Cookie, Moon, Plus, Soup, Star, Trash2, UtensilsCrossed } from "lucide-react";
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/Button";
 import { Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/Card";
 import { Field, Input, Select } from "@/components/ui/Form";
 import { Notice } from "@/components/ui/Notice";
-import { ProgressBar } from "@/components/ui/Progress";
+import { ProgressBar, ProgressRing } from "@/components/ui/Progress";
+import { CountUp } from "@/components/ui/CountUp";
+import { AccentIcon, Hero } from "../ui";
 import { addDays } from "@/lib/dates";
 import { scaleNutrients, sumMacros } from "@/modules/nutrition/portions";
 import { MEAL_SLOTS, type MealSlot } from "@/modules/nutrition/types";
@@ -36,6 +38,8 @@ function Row({ e }: { e: Entry }) {
   );
 }
 
+const MEAL_ICON = { breakfast: [Coffee, "var(--c-food)"], morning_snack: [Apple, "var(--c-move)"], lunch: [UtensilsCrossed, "var(--c-water)"], afternoon_snack: [Cookie, "var(--c-ai)"], dinner: [Soup, "var(--c-body)"], supper: [Moon, "var(--c-water)"] } as const;
+
 export function Diary() {
   const [sp, setSp] = useSearchParams();
   const today = localDate();
@@ -50,18 +54,21 @@ export function Diary() {
   const planned = sumMacros(entries.filter((e) => e.status === "planned").map(entryMacros));
   const remaining = goals ? Math.round(goals.kcal - eaten.kcal) : null;
   return (
-    <div className="space-y-4">
-      <PageHeader title="Diário" subtitle={new Date(`${date}T12:00:00`).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })} />
+    <div className="zv-stagger space-y-4">
+      <header><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">Diário alimentar</p><h1 className="mt-1 text-[2rem] font-black leading-none tracking-tight capitalize">{new Date(`${date}T12:00:00`).toLocaleDateString("pt-BR", { weekday: "long" })}</h1><p className="mt-1 text-sm text-muted">{new Date(`${date}T12:00:00`).toLocaleDateString("pt-BR", { day: "numeric", month: "long" })}</p></header>
       <div className="flex gap-2 text-sm font-semibold"><button className="rounded-full border border-line px-4 py-2" onClick={() => setSp({ date: addDays(date, -1) })}>← Anterior</button>{date < today && <button className="rounded-full border border-line px-4 py-2" onClick={() => setSp({ date: addDays(date, 1) })}>Próximo →</button>}</div>
-      <Card>
-        <div className="grid grid-cols-2 gap-4">{([["Calorias", eaten.kcal, goals?.kcal, "kcal"], ["Proteínas", eaten.protein, goals?.protein, "g"], ["Carboidratos", eaten.carbs, goals?.carbs, "g"], ["Gorduras", eaten.fat, goals?.fat, "g"]] as const).map(([l, v, g, u]) => (<div key={l}><p className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</p><p className="tnum mt-1 text-2xl font-black">{Math.round(v)}<span className="ml-1 text-xs font-semibold text-muted">{g ? `/ ${g} ${u}` : u}</span></p><ProgressBar value={v} max={g ?? 0} className="mt-2 h-1.5" label={l} /></div>))}</div>
-        <p className="mt-3 text-xs text-muted">{remaining != null ? (remaining >= 0 ? `Restam ${remaining} kcal da meta` : `${-remaining} kcal acima da meta`) : "Defina metas em Configurações."}{planned.kcal > 0 && ` · Planejado: ${Math.round(planned.kcal)} kcal`}{goals?.source === "estimated" && " · metas estimadas"}</p>
-      </Card>
+      <Hero>
+        <div className="flex items-center gap-5">
+          <ProgressRing value={eaten.kcal} max={goals?.kcal ?? 0} size={120} stroke={11} label="Calorias do dia" accent={["#38bdf8", "#e879f9"]}><div><div className="tnum text-2xl font-black text-white"><CountUp value={Math.round(eaten.kcal)} /></div><div className="text-[10px] font-bold uppercase tracking-wider text-white/70">{goals ? `de ${goals.kcal}` : "kcal"}</div></div></ProgressRing>
+          <div className="flex-1 space-y-2.5 text-xs">{([["Proteínas", eaten.protein, goals?.protein, "var(--c-ai)"], ["Carboidratos", eaten.carbs, goals?.carbs, "var(--c-water)"], ["Gorduras", eaten.fat, goals?.fat, "var(--c-food)"]] as const).map(([l, v, g, c]) => (<div key={l}><div className="mb-1 flex justify-between text-white"><b>{l}</b><span className="tnum text-white/70">{Math.round(v)}{g ? ` / ${g}` : ""} g</span></div><ProgressBar value={v} max={g ?? 0} className="bg-white/15" accent={c} label={l} /></div>))}</div>
+        </div>
+        <p className="mt-3 text-xs text-white/80">{remaining != null ? (remaining >= 0 ? `Restam ${remaining} kcal da meta` : `${-remaining} kcal acima da meta`) : "Defina metas em Configurações."}{planned.kcal > 0 && ` · Planejado: ${Math.round(planned.kcal)} kcal`}{goals?.source === "estimated" && " · metas estimadas"}</p>
+      </Hero>
       {MEAL_SLOTS.map((m) => { const es = entries.filter((e) => e.meal === m.id); const k = es.filter((e) => e.status === "consumed").reduce((a, e) => a + e.kcal, 0); return (
-        <section key={m.id} className="rounded-card border border-line bg-surface p-4">
-          <header className="mb-1 flex items-center justify-between"><h3 className="font-black">{m.label}</h3><div className="flex items-center gap-1"><span className="tnum mr-2 text-sm text-muted">{Math.round(k)} kcal</span>
+        <section key={m.id} className="card-lift rounded-card border border-line bg-surface p-4">
+          <header className="mb-1 flex items-center justify-between gap-3"><div className="flex items-center gap-3"><AccentIcon icon={MEAL_ICON[m.id][0]} color={MEAL_ICON[m.id][1]} size={38} /><h3 className="font-black">{m.label}</h3></div><div className="flex items-center gap-1"><span className="tnum mr-2 text-sm text-muted">{Math.round(k)} kcal</span>
             {es.length > 0 && <button aria-label="Salvar como favorita" className="rounded-lg p-1.5 text-muted hover:text-fg" onClick={async () => { const name = window.prompt(`Nome da refeição favorita (${m.label}):`, m.label); if (name) { await db.favMeals.add({ name, items: es.map(({ id: _i, date: _d, meal: _m, status: _s, createdAt: _c, ...rest }) => rest) }); setMsg("Salva nas favoritas."); } }}><Star className="size-4" /></button>}
-            <Link to={`/diary/add?meal=${m.id}`} aria-label={`Adicionar a ${m.label}`} className="grid size-8 place-items-center rounded-full bg-brand text-ink"><Plus className="size-4" /></Link></div></header>
+            <Link to={`/diary/add?meal=${m.id}`} aria-label={`Adicionar a ${m.label}`} className="bg-brand grid size-9 place-items-center rounded-full shadow-[0_6px_16px_-6px_rgb(139_92_246/.9)] active:scale-90 transition"><Plus className="size-4" /></Link></div></header>
           {es.length === 0 ? <p className="py-2 text-sm text-muted">Nada registrado.</p> : <ul className="divide-y divide-line">{es.map((e) => <Row key={e.id} e={e} />)}</ul>}
         </section>); })}
       <Card><SectionTitle>Refeições favoritas</SectionTitle>

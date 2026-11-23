@@ -4,8 +4,8 @@ const config: CapacitorConfig = {
   appId: "app.zennvy.fit",
   appName: "ZENNVY",
   webDir: "mobile/dist",
-  backgroundColor: "#0a0a0a",
+  backgroundColor: "#070b19",
   android: { allowMixedContent: false },
-  plugins: { SplashScreen: { launchShowDuration: 600, backgroundColor: "#fff50a", showSpinner: false } },
+  plugins: { SplashScreen: { launchShowDuration: 600, backgroundColor: "#070b19", showSpinner: false } },
 };
 export default config;

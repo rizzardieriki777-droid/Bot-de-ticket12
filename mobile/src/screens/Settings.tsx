@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { loadCredits, type Credit } from "../ui";
 import { Link } from "react-router-dom";
 import { NAV } from "@/components/shell/nav";
 import { Button } from "@/components/ui/Button";
@@ -13,7 +14,7 @@ import { useProfile } from "../lib/hooks";
 export function More() {
   return (
     <div className="space-y-4"><PageHeader title="Mais" />
-      <ul className="grid gap-2">{NAV.filter((n) => !n.primary).map(({ href, label, icon: Icon }) => <li key={href}><Link to={href} className="flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-4 font-semibold"><span className="grid size-9 place-items-center rounded-xl bg-brand text-ink"><Icon className="size-5" aria-hidden /></span>{label}</Link></li>)}</ul></div>
+      <ul className="grid gap-2">{NAV.filter((n) => !n.primary).map(({ href, label, icon: Icon }) => <li key={href}><Link to={href} className="flex items-center gap-3 rounded-card border border-line bg-surface px-4 py-4 font-semibold"><span className="grid size-9 place-items-center rounded-xl bg-brand"><Icon className="size-5" aria-hidden /></span>{label}</Link></li>)}</ul></div>
   );
 }
 
@@ -74,7 +75,20 @@ function Form({ p }: { p: LocalProfile }) {
       <Card className="space-y-3"><SectionTitle>Seus dados</SectionTitle><p className="text-sm text-muted">Backup completo em JSON (sem a chave da IA). Use para trocar de aparelho.</p>
         <div className="flex flex-wrap gap-2"><Button variant="secondary" onClick={download}>Exportar backup</Button><label className="inline-flex h-11 cursor-pointer items-center rounded-full border border-line bg-surface-2 px-6 text-[15px] font-semibold">Importar backup<input type="file" accept="application/json" className="sr-only" onChange={async (e) => { const file = e.target.files?.[0]; e.target.value = ""; if (!file) return; if (!window.confirm("Importar substitui os dados atuais. Continuar?")) return; try { await importAll(await file.text()); ok("Backup importado."); } catch (x) { bad((x as Error).message); } }} /></label></div></Card>
       <Card className="space-y-3"><SectionTitle>Apagar tudo</SectionTitle><Notice kind="warn">Remove permanentemente perfil, registros, atividades e conversas deste aparelho.</Notice><Input value={confirm} onChange={(e) => setConfirm(e.target.value)} placeholder='Digite "APAGAR" para confirmar' aria-label="Confirmação" /><Button variant="danger" disabled={confirm !== "APAGAR"} onClick={wipeAll}>Apagar todos os dados</Button></Card>
+      <Credits />
       <Card><SectionTitle>Sobre</SectionTitle><p className="text-sm text-muted">ZENNVY 0.1 · Dados de produtos: <a className="underline" href="https://world.openfoodfacts.org" target="_blank" rel="noreferrer">Open Food Facts</a> (ODbL). Mapas: © OpenStreetMap contributors. Elevação: Copernicus DEM via Open‑Meteo. O ZENNVY fornece estimativas e não substitui profissionais de saúde.</p></Card>
     </div>
+  );
+}
+
+function Credits() {
+  const [c, setC] = useState<Record<string, Credit>>({});
+  useEffect(() => { void loadCredits().then(setC); }, []);
+  const items = Object.entries(c);
+  if (!items.length) return null;
+  return (
+    <Card><SectionTitle>Créditos das imagens</SectionTitle>
+      <ul className="space-y-2 text-xs leading-relaxed text-muted">{items.map(([k, v]) => <li key={k}>{v.title}{v.artist ? ` — ${v.artist}` : ""} · {v.license}{v.page && <> · <a className="underline" href={v.page} target="_blank" rel="noreferrer">fonte</a></>}</li>)}</ul>
+    </Card>
   );
 }

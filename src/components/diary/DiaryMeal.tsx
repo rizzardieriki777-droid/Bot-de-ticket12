@@ -51,7 +51,7 @@ export function DiaryMeal({ meal }: { meal: MealView }) {
             <button aria-label={`Salvar ${meal.label} como favorita`} disabled={pending} className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-fg"
               onClick={() => { const name = window.prompt(`Nome da refeição favorita (${meal.label}):`, meal.label); if (name) start(async () => { const r = await saveFavoriteMeal(name, meal.entries.map((e) => e.id)); setMsg(r.error ?? "Salva nas favoritas."); }); }}><Star className="size-4" /></button>
           )}
-          <Link href={`/diary/add?meal=${meal.id}`} aria-label={`Adicionar a ${meal.label}`} className="grid size-8 place-items-center rounded-full bg-brand text-ink"><Plus className="size-4" /></Link>
+          <Link href={`/diary/add?meal=${meal.id}`} aria-label={`Adicionar a ${meal.label}`} className="grid size-8 place-items-center rounded-full bg-brand"><Plus className="size-4" /></Link>
         </div>
       </header>
       {meal.entries.length === 0 ? <p className="py-2 text-sm text-muted">Nada registrado.</p> : <ul className="divide-y divide-line">{meal.entries.map((e) => <EntryRow key={e.id} e={e} />)}</ul>}

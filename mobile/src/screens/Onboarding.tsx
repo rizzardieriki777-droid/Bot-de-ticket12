@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Hero, Photo } from "../ui";
 import { ZennvyLogo } from "@/components/brand/ZennvyLogo";
 import { Button } from "@/components/ui/Button";
 import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/Form";
@@ -39,10 +40,14 @@ export function Onboarding() {
   }
 
   return (
-    <main className="mx-auto min-h-dvh max-w-lg px-4 py-8">
-      <ZennvyLogo className="mb-6" />
-      <div className="space-y-6 rounded-card border border-line bg-surface p-5">
-        <ol className="flex gap-1.5">{STEPS.map((s, i) => (<li key={s} className="flex-1"><div className={`h-1.5 rounded-full ${i <= step ? "bg-brand" : "bg-surface-2"}`} /><span className={`mt-1.5 block text-[10px] font-semibold uppercase tracking-wider ${i === step ? "text-fg" : "text-muted"}`}>{s}</span></li>))}</ol>
+    <main className="relative mx-auto min-h-dvh max-w-lg px-4 pb-10 pt-6">
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden><div className="zv-float absolute -left-24 -top-24 size-96 rounded-full bg-indigo-500/25 blur-3xl" /><div className="zv-float absolute -right-24 top-1/3 size-80 rounded-full bg-fuchsia-500/20 blur-3xl [animation-delay:-3s]" /></div>
+      <Hero className="mb-5 !p-0">
+        <Photo name="run" tint="from-indigo-500/60 to-fuchsia-500/60" className="absolute inset-0 opacity-70 mix-blend-luminosity" eager />
+        <div className="relative bg-gradient-to-t from-[#060914]/90 via-[#060914]/40 to-transparent p-6 pt-24 text-white"><ZennvyLogo size={36} className="mb-5" /><h1 className="text-[2rem] font-black leading-[1.05] tracking-tight">Seu corpo em movimento.<br />Medido de verdade.</h1><p className="mt-2 text-sm text-white/80">Treinos com GPS, alimentação, água e evolução — tudo no seu celular.</p></div>
+      </Hero>
+      <div className="zv-rise space-y-6 rounded-card border border-line bg-surface p-5 shadow-[var(--zv-shadow)]">
+        <ol className="flex gap-1.5">{STEPS.map((s, i) => (<li key={s} className="flex-1"><div className={`h-1.5 rounded-full transition-all duration-500 ${i <= step ? "bg-brand" : "bg-surface-2"}`} /><span className={`mt-1.5 block text-[10px] font-semibold uppercase tracking-wider ${i === step ? "text-fg" : "text-muted"}`}>{s}</span></li>))}</ol>
         {step === 0 && <section className="space-y-4"><h2 className="text-2xl font-black">Vamos nos conhecer</h2>
           <Field label="Nome" htmlFor="n"><Input id="n" {...text("name")} /></Field>
           <div className="grid grid-cols-2 gap-3"><Field label="Nascimento" htmlFor="b" hint="Idade calculada automaticamente."><Input id="b" type="date" max={localDate()} {...text("birth")} /></Field>

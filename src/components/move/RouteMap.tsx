@@ -37,9 +37,9 @@ export default function RouteMap({ points, follow = false, height = 280, showSta
       const first = latest.current.points[0];
       const map = L.map(el.current, { zoomControl: true, attributionControl: true }).setView(first ? [first.lat, first.lng] : [-14.2, -51.9], first ? 16 : 4);
       L.tileLayer(publicEnv.mapTileUrl, { attribution: publicEnv.mapAttribution, maxZoom: 19 }).addTo(map);
-      const line = L.polyline([], { color: "#fff50a", weight: 6, opacity: 0.95, lineCap: "round", lineJoin: "round" }).addTo(map);
-      L.polyline([], { color: "#0a0a0a", weight: 9, opacity: 0.35 }).addTo(map).bringToBack();
-      const head = L.circleMarker([0, 0], { radius: 8, color: "#0a0a0a", weight: 3, fillColor: "#fff50a", fillOpacity: 1 });
+      const line = L.polyline([], { color: "#2ee6a6", weight: 6, opacity: 0.95, lineCap: "round", lineJoin: "round" }).addTo(map);
+      L.polyline([], { color: "#060914", weight: 10, opacity: 0.55 }).addTo(map).bringToBack();
+      const head = L.circleMarker([0, 0], { radius: 8, color: "#0a0a0a", weight: 3, fillColor: "#2ee6a6", fillOpacity: 1 });
       state.current = { map, line, head, L, fitted: false, extra: [] };
       draw();
       setTimeout(() => map.invalidateSize(), 100);

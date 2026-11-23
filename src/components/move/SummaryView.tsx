@@ -5,13 +5,25 @@ import { Stat } from "@/components/ui/Card";
 import { EstimateBadge, Notice } from "@/components/ui/Notice";
 
 export function BigMetrics({ distanceM, durationS, avgPace, kcal, elevGain, elevSource }: { distanceM: number; durationS: number; avgPace: number | null; kcal: number | null; elevGain: number | null; elevSource?: string }) {
+  const tile = (label: string, value: React.ReactNode, unit: string | undefined, color: string, hint?: React.ReactNode) => (
+    <div className="rounded-3xl p-4" style={{ background: `color-mix(in srgb, ${color} 12%, var(--zv-surface-2))` }}>
+      <div className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color }}>{label}</div>
+      <div className="tnum mt-1.5 text-3xl font-black leading-none">{value}{unit && <span className="ml-1 text-sm font-semibold text-muted">{unit}</span>}</div>
+      {hint && <div className="mt-1.5 text-[11px] text-muted">{hint}</div>}
+    </div>
+  );
   return (
-    <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-3">
-      <div className="col-span-2 sm:col-span-3"><Stat big label="Distância" value={formatKm(distanceM)} unit="km" /></div>
-      <Stat label="Ritmo médio" value={formatPace(avgPace)} unit="min/km" />
-      <Stat label="Tempo" value={formatDuration(durationS)} />
-      <Stat label="Calorias" value={kcal != null ? `~${kcal}` : "—"} unit={kcal != null ? "kcal" : undefined} hint={<EstimateBadge />} />
-      <Stat label="Elevação" value={elevGain != null ? Math.round(elevGain) : "—"} unit={elevGain != null ? "m" : undefined} hint={elevGain != null ? `ganho acumulado${elevSource === "dem" ? " · modelo digital" : ""}` : "sem dados confiáveis"} />
+    <div className="space-y-3">
+      <div className="mesh rounded-[28px] border border-line p-5">
+        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">Distância</div>
+        <div className="tnum mt-1 text-7xl font-black leading-none text-white drop-shadow">{formatKm(distanceM)}<span className="ml-2 text-2xl font-semibold text-white/70">km</span></div>
+      </div>
+      <div className="grid grid-cols-2 gap-3">
+        {tile("Ritmo médio", formatPace(avgPace), "min/km", "var(--c-move)")}
+        {tile("Tempo", formatDuration(durationS), undefined, "var(--c-water)")}
+        {tile("Calorias", kcal != null ? `~${kcal}` : "—", kcal != null ? "kcal" : undefined, "var(--c-food)", <EstimateBadge />)}
+        {tile("Elevação", elevGain != null ? Math.round(elevGain) : "—", elevGain != null ? "m" : undefined, "var(--c-body)", elevGain != null ? `ganho acumulado${elevSource === "dem" ? " · modelo digital" : ""}` : "sem dados confiáveis")}
+      </div>
     </div>
   );
 }

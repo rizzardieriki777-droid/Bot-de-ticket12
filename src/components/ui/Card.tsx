@@ -2,13 +2,13 @@ import clsx from "clsx";
 import type { HTMLAttributes, ReactNode } from "react";
 
 export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={clsx("rounded-card border border-line bg-surface p-5", className)} {...rest} />;
+  return <div className={clsx("rounded-card border border-line bg-surface p-5 shadow-[var(--zv-shadow)]", className)} {...rest} />;
 }
 
 export function SectionTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-3 flex items-end justify-between gap-3">
-      <h2 className="text-[13px] font-bold uppercase tracking-[0.16em] text-muted">{children}</h2>
+      <h2 className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-muted"><span className="h-3 w-1 rounded-full bg-brand" aria-hidden />{children}</h2>
       {action}
     </div>
   );
@@ -18,7 +18,7 @@ export function PageHeader({ title, subtitle, action }: { title: string; subtitl
   return (
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
-        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{title}</h1>
+        <h1 className="text-[2rem] font-black leading-[1.05] tracking-tight sm:text-4xl">{title}</h1>
         {subtitle && <p className="mt-1 max-w-prose text-sm text-muted">{subtitle}</p>}
       </div>
       {action}

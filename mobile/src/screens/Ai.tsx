@@ -34,14 +34,14 @@ export function Ai() {
   if (!profile) return null;
   return (
     <div className="space-y-4">
-      <PageHeader title="Zennvy AI" subtitle="Assistente com Gemini. Estimativas são sempre identificadas." />
-      <div className="inline-flex rounded-full border border-line bg-surface-2 p-1 text-sm font-bold">{([["chat", "Conversa"], ["label", "Rótulo"], ["meal", "Refeição"]] as const).map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`rounded-full px-4 py-1.5 ${tab === k ? "bg-brand text-ink" : "text-muted"}`}>{l}</button>)}</div>
+      <header className="flex items-center gap-4"><div className="relative grid size-16 shrink-0 place-items-center"><span className="bg-brand zv-aurora zv-float absolute inset-0 rounded-full blur-md opacity-70" aria-hidden /><span className="bg-brand zv-aurora relative grid size-14 place-items-center rounded-full"><Sparkles className="size-7" aria-hidden /></span></div><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">Zennvy AI</p><h1 className="text-2xl font-black leading-tight tracking-tight">Seu assistente<br />de performance</h1></div></header>
+      <div className="glass inline-flex rounded-full p-1 text-sm font-bold">{([["chat", "Conversa"], ["label", "Rótulo"], ["meal", "Refeição"]] as const).map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`rounded-full px-4 py-1.5 transition ${tab === k ? "bg-brand shadow-[0_6px_16px_-6px_rgb(139_92_246/.9)]" : "text-muted"}`}>{l}</button>)}</div>
       {!profile.consentAi && <Notice kind="warn">A IA está sem acesso ao seu perfil. Ative em <Link to="/settings" className="underline">Configurações</Link> para respostas personalizadas.</Notice>}
       {tab === "chat" && (<>
         <Card className="space-y-3">
-          {msgs.length === 0 && <div className="space-y-2"><div className="flex items-center gap-2 text-sm text-muted"><Sparkles className="size-4" aria-hidden />Pergunte sobre sua alimentação, treinos e evolução.</div><div className="flex flex-wrap gap-2">{QUICK.map((q) => <button key={q} onClick={() => send(q)} className="rounded-full border border-line px-3 py-1.5 text-left text-xs font-semibold hover:border-fg/40">{q}</button>)}</div></div>}
-          {msgs.map((m) => <div key={m.id} className={`max-w-[92%] whitespace-pre-wrap rounded-2xl px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "ml-auto bg-brand text-ink" : "bg-surface-2"}`}>{m.content}</div>)}
-          {busy && <div className="w-24 animate-pulse rounded-2xl bg-surface-2 px-4 py-3 text-sm text-muted">pensando…</div>}
+          {msgs.length === 0 && <div className="space-y-2"><div className="flex items-center gap-2 text-sm text-muted"><Sparkles className="size-4" aria-hidden />Pergunte sobre sua alimentação, treinos e evolução.</div><div className="flex flex-wrap gap-2">{QUICK.map((q) => <button key={q} onClick={() => send(q)} className="card-lift rounded-full border border-line bg-surface px-3.5 py-2 text-left text-xs font-semibold">{q}</button>)}</div></div>}
+          {msgs.map((m) => <div key={m.id} className={`zv-rise max-w-[92%] whitespace-pre-wrap px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "bg-brand ml-auto rounded-[22px] rounded-br-md" : "rounded-[22px] rounded-bl-md bg-surface-2"}`}>{m.content}</div>)}
+          {busy && <div className="flex w-20 items-center justify-center gap-1.5 rounded-[22px] rounded-bl-md bg-surface-2 px-4 py-4" aria-label="Pensando">{[0, 1, 2].map((i) => <span key={i} className="zv-dot size-2 rounded-full bg-ai" style={{ animationDelay: `${i * 0.18}s` }} />)}</div>}
           <div ref={end} />
         </Card>
         {err && <Notice kind="error">{err}</Notice>}
@@ -56,7 +56,7 @@ export function Ai() {
 }
 
 function CameraButton({ onFile, label }: { onFile: (f: File) => void; label: string }) {
-  return <label className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-brand px-6 font-semibold text-ink"><Camera className="size-5" aria-hidden />{label}<input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onFile(f); }} /></label>;
+  return <label className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-brand px-6 font-semibold shadow-[0_10px_26px_-10px_rgb(139_92_246/.9)] active:scale-95 transition"><Camera className="size-5" aria-hidden />{label}<input type="file" accept="image/*" capture="environment" className="sr-only" onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) onFile(f); }} /></label>;
 }
 
 function LabelTab() {
