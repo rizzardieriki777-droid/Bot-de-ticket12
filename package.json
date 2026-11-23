@@ -12,8 +12,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "import:off": "tsx scripts/import-open-food-facts.ts",
-    "import:recipes": "tsx scripts/import-recipes.ts",
+    "import:off": "tsx --env-file-if-exists=.env.local scripts/import-open-food-facts.ts",
+    "import:recipes": "tsx --env-file-if-exists=.env.local scripts/import-recipes.ts",
     "validate:recipes": "tsx scripts/validate-recipes.ts",
     "catalog:stats": "tsx scripts/catalog-stats.ts"
   },

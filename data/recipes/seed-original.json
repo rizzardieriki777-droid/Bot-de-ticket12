@@ -1,0 +1,374 @@
+[
+  {
+    "title": "Shake de chocolate com pasta de amendoim",
+    "category": "bebidas",
+    "subcategory": "Shakes proteicos",
+    "description": "Shake cremoso com aveia e pasta de amendoim, pronto em 5 minutos.",
+    "prep_minutes": 5,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Leite UHT desnatado",
+        "grams": 250,
+        "household": "1 copo grande (250 ml)",
+        "food": {
+          "barcode": "7898080640635"
+        }
+      },
+      {
+        "name": "Chocolate em pó 50% cacau",
+        "grams": 10,
+        "household": "1 colher de sopa",
+        "food": {
+          "barcode": "7897077808300"
+        }
+      },
+      {
+        "name": "Pasta de amendoim integral",
+        "grams": 15,
+        "household": "1 colher de sopa",
+        "food": {
+          "barcode": "7898939072600"
+        }
+      },
+      {
+        "name": "Aveia em flocos finos",
+        "grams": 20,
+        "household": "2 colheres de sopa",
+        "food": {
+          "barcode": "7891000102626"
+        }
+      }
+    ],
+    "steps": [
+      "Coloque todos os ingredientes no liquidificador.",
+      "Bata por cerca de 1 minuto, até ficar homogêneo.",
+      "Sirva imediatamente, com gelo se preferir."
+    ],
+    "tags": [
+      "rápido",
+      "pré-treino"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Overnight oats com iogurte e granola",
+    "category": "doces",
+    "subcategory": "Sobremesas leves",
+    "description": "Aveia hidratada na geladeira durante a noite, com iogurte e granola crocante.",
+    "prep_minutes": 5,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Aveia em flocos finos",
+        "grams": 40,
+        "household": "4 colheres de sopa",
+        "food": {
+          "barcode": "7891000102626"
+        }
+      },
+      {
+        "name": "Iogurte natural integral",
+        "grams": 170,
+        "household": "1 pote",
+        "food": {
+          "barcode": "7896051164609"
+        }
+      },
+      {
+        "name": "Leite UHT desnatado",
+        "grams": 60,
+        "household": "1/4 de copo",
+        "food": {
+          "barcode": "7898080640635"
+        }
+      },
+      {
+        "name": "Granola tradicional",
+        "grams": 20,
+        "household": "2 colheres de sopa",
+        "food": {
+          "barcode": "7896283000409"
+        }
+      }
+    ],
+    "steps": [
+      "Misture a aveia, o iogurte e o leite em um pote com tampa.",
+      "Leve à geladeira por pelo menos 6 horas.",
+      "Na hora de servir, cubra com a granola."
+    ],
+    "tags": [
+      "café da manhã",
+      "sem fogão"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Mingau de aveia com chocolate",
+    "category": "doces",
+    "subcategory": "Sobremesas",
+    "description": "Mingau quentinho e cremoso, com cacau.",
+    "prep_minutes": 8,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Aveia em flocos finos",
+        "grams": 40,
+        "household": "4 colheres de sopa",
+        "food": {
+          "barcode": "7891000102626"
+        }
+      },
+      {
+        "name": "Leite UHT desnatado",
+        "grams": 200,
+        "household": "1 copo americano",
+        "food": {
+          "barcode": "7898080640635"
+        }
+      },
+      {
+        "name": "Chocolate em pó 50% cacau",
+        "grams": 10,
+        "household": "1 colher de sopa",
+        "food": {
+          "barcode": "7897077808300"
+        }
+      }
+    ],
+    "steps": [
+      "Leve o leite, a aveia e o chocolate em pó a uma panela em fogo baixo.",
+      "Mexa por 4 a 5 minutos até engrossar.",
+      "Sirva quente."
+    ],
+    "tags": [
+      "quente"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Panqueca de aveia e ovo com pasta de amendoim",
+    "category": "doces",
+    "subcategory": "Panquecas doces",
+    "description": "Panqueca simples de aveia com cobertura de pasta de amendoim.",
+    "prep_minutes": 12,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Aveia em flocos finos",
+        "grams": 40,
+        "household": "4 colheres de sopa",
+        "food": {
+          "barcode": "7891000102626"
+        }
+      },
+      {
+        "name": "Ovos",
+        "grams": 96,
+        "household": "2 unidades",
+        "food": {
+          "barcode": "7898969133043"
+        }
+      },
+      {
+        "name": "Leite UHT desnatado",
+        "grams": 50,
+        "household": "3 colheres de sopa",
+        "food": {
+          "barcode": "7898080640635"
+        }
+      },
+      {
+        "name": "Pasta de amendoim integral",
+        "grams": 15,
+        "household": "1 colher de sopa",
+        "food": {
+          "barcode": "7898939072600"
+        }
+      }
+    ],
+    "steps": [
+      "Misture a aveia, os ovos e o leite até formar uma massa homogênea.",
+      "Aqueça uma frigideira antiaderente e despeje metade da massa; doure dos dois lados.",
+      "Repita com o restante e cubra com a pasta de amendoim."
+    ],
+    "tags": [
+      "café da manhã",
+      "proteico"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Tapioca recheada com atum e requeijão",
+    "category": "salgados",
+    "subcategory": "Sanduíches",
+    "description": "Tapioca crocante com recheio cremoso de atum.",
+    "prep_minutes": 10,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Goma de tapioca",
+        "grams": 60,
+        "household": "4 colheres de sopa",
+        "food": {
+          "barcode": "7898994081630"
+        }
+      },
+      {
+        "name": "Atum ralado ao natural",
+        "grams": 60,
+        "household": "1/2 lata (aprox.)",
+        "food": {
+          "barcode": "7891167011779"
+        }
+      },
+      {
+        "name": "Requeijão cremoso",
+        "grams": 30,
+        "household": "1 colher de sopa cheia",
+        "food": {
+          "barcode": "7896625211401"
+        }
+      }
+    ],
+    "steps": [
+      "Peneire a goma na frigideira antiaderente aquecida, formando um disco, e deixe firmar por 1 minuto.",
+      "Vire, recheie com o atum misturado ao requeijão e dobre ao meio.",
+      "Sirva em seguida."
+    ],
+    "tags": [
+      "lanche",
+      "rápido"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Pasta cremosa de atum",
+    "category": "salgados",
+    "subcategory": "Sanduíches",
+    "description": "Pasta para rechear pães, torradas ou legumes.",
+    "prep_minutes": 5,
+    "difficulty": "facil",
+    "servings": 2,
+    "ingredients": [
+      {
+        "name": "Atum ralado ao natural",
+        "grams": 120,
+        "household": "1 lata",
+        "food": {
+          "barcode": "7891167011779"
+        }
+      },
+      {
+        "name": "Cream cheese light",
+        "grams": 60,
+        "household": "2 colheres de sopa",
+        "food": {
+          "barcode": "7893333325109"
+        }
+      }
+    ],
+    "steps": [
+      "Escorra bem o atum.",
+      "Misture com o cream cheese até obter uma pasta homogênea.",
+      "Tempere a gosto e leve à geladeira até a hora de servir."
+    ],
+    "tags": [
+      "lanche"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Omelete cremosa de requeijão",
+    "category": "salgados",
+    "subcategory": "Omeletes",
+    "description": "Omelete macia com recheio de requeijão.",
+    "prep_minutes": 8,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Ovos",
+        "grams": 96,
+        "household": "2 unidades",
+        "food": {
+          "barcode": "7898969133043"
+        }
+      },
+      {
+        "name": "Requeijão cremoso",
+        "grams": 30,
+        "household": "1 colher de sopa cheia",
+        "food": {
+          "barcode": "7896625211401"
+        }
+      }
+    ],
+    "steps": [
+      "Bata os ovos com uma pitada de sal.",
+      "Despeje em frigideira antiaderente aquecida e deixe firmar por 2 minutos.",
+      "Distribua o requeijão sobre metade da omelete, dobre e sirva."
+    ],
+    "tags": [
+      "proteico",
+      "café da manhã"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  },
+  {
+    "title": "Vitamina cremosa de amêndoa e cacau",
+    "category": "bebidas",
+    "subcategory": "Vitaminas",
+    "description": "Bebida vegetal batida com cacau e leite de coco.",
+    "prep_minutes": 4,
+    "difficulty": "facil",
+    "servings": 1,
+    "ingredients": [
+      {
+        "name": "Bebida de amêndoa",
+        "grams": 200,
+        "household": "1 copo americano",
+        "food": {
+          "barcode": "7898215157106"
+        }
+      },
+      {
+        "name": "Leite de coco",
+        "grams": 50,
+        "household": "3 colheres de sopa",
+        "food": {
+          "barcode": "7892300002791"
+        }
+      },
+      {
+        "name": "Chocolate em pó 50% cacau",
+        "grams": 8,
+        "household": "1 colher de sobremesa",
+        "food": {
+          "barcode": "7897077808300"
+        }
+      }
+    ],
+    "steps": [
+      "Bata todos os ingredientes no liquidificador com gelo.",
+      "Sirva gelado."
+    ],
+    "tags": [
+      "vegetal"
+    ],
+    "source_name": "Receita original ZENNVY",
+    "license": "Conteúdo autoral ZENNVY"
+  }
+]

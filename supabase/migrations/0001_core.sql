@@ -104,6 +104,7 @@ create table public.foods (
   ingredients_text text,
   serving_size_g numeric(7,2) check (serving_size_g is null or serving_size_g > 0),
   serving_description text,
+  per_unit text not null default 'g' check (per_unit in ('g','ml')), -- base dos valores 'por 100': gramas (sólidos) ou ml (bebidas)
   kcal_100g numeric(7,2) check (kcal_100g is null or kcal_100g between 0 and 950),
   protein_100g numeric(6,2) check (protein_100g is null or protein_100g between 0 and 100),
   carbs_100g numeric(6,2) check (carbs_100g is null or carbs_100g between 0 and 100),
@@ -127,7 +128,8 @@ create table public.foods (
   check (visibility = 'public' or created_by is not null)
 );
 create unique index foods_barcode_public_uq on public.foods (barcode) where barcode is not null and visibility = 'public';
-create unique index foods_source_ref_uq on public.foods (source, source_ref) where source_ref is not null;
+-- índice único não-parcial: permite upsert (on_conflict) pela API; NULLs em source_ref não conflitam
+create unique index foods_source_ref_uq on public.foods (source, source_ref);
 create index foods_name_trgm on public.foods using gin (name gin_trgm_ops);
 create index foods_brand_trgm on public.foods using gin (brand gin_trgm_ops);
 create index foods_category_idx on public.foods (category);
@@ -166,6 +168,7 @@ create table public.recipes (
   fat_g numeric(6,1) not null check (fat_g >= 0),
   fiber_g numeric(6,1) not null default 0 check (fiber_g >= 0),
   tags text[] not null default '{}',
+  ingredient_names text not null default '', -- nomes dos ingredientes (minúsculas) para filtro por ingrediente
   nutrition_method text not null check (nutrition_method in ('computed_from_foods','source_provided')),
   source_name text not null,
   source_url text,
