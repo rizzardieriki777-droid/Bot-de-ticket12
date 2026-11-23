@@ -21,7 +21,7 @@ function Shell() {
   return (
     <div className="mx-auto min-h-dvh max-w-2xl px-4 pb-28 pt-4">
       <div className="mb-5"><ZennvyLogo size={30} /></div>
-      <Outlet />
+      <div key={pathname} className="zv-rise"><Outlet /></div>
       <nav aria-label="Principal" className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
         <ul className="mx-auto grid max-w-2xl grid-cols-5">
           {[...primary, MORE_ITEM].map(({ href, label, icon: Icon }) => (

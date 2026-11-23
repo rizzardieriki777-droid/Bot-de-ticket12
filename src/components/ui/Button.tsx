@@ -13,7 +13,7 @@ const variants: Record<Variant, string> = {
   ghost: "text-fg hover:bg-surface-2",
   danger: "bg-danger/10 text-danger border border-danger/40 hover:bg-danger/20",
 };
-const sizes: Record<Size, string> = { sm: "h-9 px-4 text-sm", md: "h-11 px-6 text-[15px]", lg: "h-14 px-8 text-base" };
+const sizes: Record<Size, string> = { sm: "h-10 px-4 text-sm", md: "h-11 px-6 text-[15px]", lg: "h-14 px-8 text-base" };
 
 export function buttonClass(v: Variant = "primary", s: Size = "md", extra?: string) {
   return clsx(base, variants[v], sizes[s], extra);

@@ -1,5 +1,5 @@
 import { useLiveQuery } from "dexie-react-hooks";
-import { Sparkles } from "lucide-react";
+import { Activity, Droplets, Sparkles, Utensils } from "lucide-react";
 import { Link } from "react-router-dom";
 import { TrendChart } from "@/components/charts/TrendChart";
 import { LinkButton } from "@/components/ui/Button";
@@ -43,14 +43,11 @@ export function Dashboard() {
   return (
     <div className="space-y-4">
       <header><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })}</p><h1 className="mt-1 text-3xl font-black">Olá, {profile.name.split(" ")[0]}.</h1></header>
-      <Card>
-        <SectionTitle>Evolução corporal</SectionTitle>
-        <div className="grid grid-cols-2 gap-5"><Stat big label="Peso atual" value={weight.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} unit="kg" /><dl className="space-y-2 text-sm">{([["Início", `${start.toLocaleString("pt-BR")} kg`], ["Meta", goalW != null ? `${goalW.toLocaleString("pt-BR")} kg` : "—"], ["Variação", `${weight - start > 0 ? "+" : ""}${(weight - start).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} kg`]] as const).map(([k, v]) => <div key={k} className="flex items-baseline justify-between gap-2 border-b border-line pb-1.5"><dt className="text-[11px] font-bold uppercase tracking-wider text-muted">{k}</dt><dd className="tnum font-black">{v}</dd></div>)}</dl></div>
-        <p className="mt-2 text-xs text-muted">{imc ? `IMC ${imc.toFixed(1)}` : ""}{age != null ? ` · ${age} anos` : ""}</p>
-        {pct != null && <div className="mt-3"><div className="mb-1 flex justify-between text-xs text-muted"><span>Caminho até a meta</span><b className="tnum text-fg">{Math.round(pct * 100)}%</b></div><ProgressBar value={pct} max={1} label="Progresso até a meta" /></div>}
-        <div className="mt-4"><TrendChart data={wpts} unit="kg" decimals={1} domainPadding goal={goalW} height={150} /></div>
-        <Link to="/body" className="mt-2 inline-block text-xs font-semibold underline">Registrar pesagem</Link>
-      </Card>
+      <nav aria-label="Ações rápidas" className="grid grid-cols-4 gap-2">
+        {([["/move/run", "Correr", Activity], ["/diary/add", "Refeição", Utensils], ["/water", "Água", Droplets], ["/ai", "IA", Sparkles]] as const).map(([to, l, I]) => (
+          <Link key={to} to={to} className="flex flex-col items-center gap-2 rounded-2xl border border-line bg-surface py-3.5 text-xs font-bold active:scale-95 transition"><span className="grid size-10 place-items-center rounded-full bg-brand text-ink"><I className="size-5" aria-hidden /></span>{l}</Link>
+        ))}
+      </nav>
       <Card>
         <SectionTitle action={goals ? <EstimateBadge>{goals.source === "estimated" ? "Meta estimada" : goals.source === "professional" ? "Meta profissional" : "Meta manual"}</EstimateBadge> : undefined}>Hoje</SectionTitle>
         <div className="flex items-center gap-5">
@@ -58,6 +55,14 @@ export function Dashboard() {
           <div className="flex-1 space-y-2.5 text-xs">{([["Proteínas", eaten.protein, goals?.protein], ["Carboidratos", eaten.carbs, goals?.carbs], ["Gorduras", eaten.fat, goals?.fat]] as const).map(([n, v, g]) => (<div key={n}><div className="mb-1 flex justify-between"><b>{n}</b><span className="tnum text-muted">{Math.round(v)}{g ? ` / ${g}` : ""} g</span></div><ProgressBar value={v} max={g ?? 0} label={n} /></div>))}</div>
         </div>
         <LinkButton href="/diary" variant="secondary" size="sm" className="mt-4">Abrir diário</LinkButton>
+      </Card>
+      <Card>
+        <SectionTitle>Evolução corporal</SectionTitle>
+        <div className="grid grid-cols-2 gap-5"><Stat big label="Peso atual" value={weight.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} unit="kg" /><dl className="space-y-2 text-sm">{([["Início", `${start.toLocaleString("pt-BR")} kg`], ["Meta", goalW != null ? `${goalW.toLocaleString("pt-BR")} kg` : "—"], ["Variação", `${weight - start > 0 ? "+" : ""}${(weight - start).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} kg`]] as const).map(([k, v]) => <div key={k} className="flex items-baseline justify-between gap-2 border-b border-line pb-1.5"><dt className="text-[11px] font-bold uppercase tracking-wider text-muted">{k}</dt><dd className="tnum font-black">{v}</dd></div>)}</dl></div>
+        <p className="mt-2 text-xs text-muted">{imc ? `IMC ${imc.toFixed(1)}` : ""}{age != null ? ` · ${age} anos` : ""}</p>
+        {pct != null && <div className="mt-3"><div className="mb-1 flex justify-between text-xs text-muted"><span>Caminho até a meta</span><b className="tnum text-fg">{Math.round(pct * 100)}%</b></div><ProgressBar value={pct} max={1} label="Progresso até a meta" /></div>}
+        <div className="mt-4"><TrendChart data={wpts} unit="kg" decimals={1} domainPadding goal={goalW} height={150} /></div>
+        <Link to="/body" className="mt-2 inline-block text-xs font-semibold underline">Registrar pesagem</Link>
       </Card>
       <Card><SectionTitle>Hidratação</SectionTitle><div className="mb-3 flex items-end justify-between"><Stat label="Hoje" value={water.toLocaleString("pt-BR")} unit={`/ ${profile.waterGoalMl.toLocaleString("pt-BR")} ml`} /><b className="tnum">{Math.round((water / profile.waterGoalMl) * 100)}%</b></div><ProgressBar value={water} max={profile.waterGoalMl} className="mb-3" label="Meta de água" /><WaterQuick compact /></Card>
       <Card><SectionTitle action={<Link to="/move" className="text-xs font-semibold underline">Zennvy Move</Link>}>Atividades recentes</SectionTitle>
