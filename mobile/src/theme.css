@@ -1,0 +1,204 @@
+@import "tailwindcss";
+@source "./";
+@source "../../src/components/brand";
+@source "../../src/components/move";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/archivo/wdth-italic.css";
+
+/* ───────────────────────── ZENNVY · Premium Health Experience ─────────────────────────
+   Sistema visual exclusivo do app (o app web continua com src/app/globals.css).
+   Grafite em camadas, cor só onde há significado:
+     lima  #DFFF79 → energia, progresso, ação primária
+     lilás #C9A9F5 → corpo, evolução, inteligência (Zennvy AI)
+     rosa  #EFC9E9 → nutrição (gorduras, refeições), cuidado
+   Assinatura: a "lâmina" — paralelogramo inclinado tirado do símbolo Z — em indicadores,
+   barras e marcadores. Tipografia única (Archivo) em duas larguras: expandida para números e
+   títulos (eco do wordmark), normal para leitura. */
+
+:root {
+  --zv-lime: #dfff79;
+  --zv-lav: #c9a9f5;
+  --zv-pink: #efc9e9;
+  --zv-ink: #141414;
+  --zv-aqua: #9fd8f2;
+
+  /* tema claro */
+  --zv-bg: #f3f3ee;
+  --zv-surface: #ffffff;
+  --zv-surface-2: #ecece6;
+  --zv-surface-3: #e2e2db;
+  --zv-border: rgb(20 20 20 / .07);
+  --zv-border-strong: rgb(20 20 20 / .13);
+  --zv-text: #1b1b1b;
+  --zv-muted: #6a6a64;
+  --zv-faint: #9a9a93;
+  --zv-accent-text: #566a00;
+  --zv-danger: #c8372b;
+  --zv-ok: #3f8f2a;
+  --zv-warn: #9a5c00;
+  --zv-highlight: inset 0 1px 0 rgb(255 255 255 / .9);
+  --zv-shadow: 0 1px 2px rgb(20 20 20 / .04), 0 12px 28px -18px rgb(20 20 20 / .25);
+  --zv-nav: rgb(255 255 255 / .86);
+  /* cores de dado (traços e preenchimentos legíveis no fundo do tema) */
+  --d-energy: #a8c92a;
+  --d-body: #9a72e0;
+  --d-food: #d68ac8;
+  --d-water: #3fa6d8;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --zv-bg: #1b1b1b;
+  --zv-surface: #292929;
+  --zv-surface-2: #333333;
+  --zv-surface-3: #3d3d3d;
+  --zv-border: rgb(255 255 255 / .06);
+  --zv-border-strong: rgb(255 255 255 / .12);
+  --zv-text: #f5f5f0;
+  --zv-muted: #a3a39d;
+  --zv-faint: #6f6f6a;
+  --zv-accent-text: #dfff79;
+  --zv-danger: #ff8a7a;
+  --zv-ok: #c4ec5c;
+  --zv-warn: #f5c26b;
+  --zv-highlight: inset 0 1px 0 rgb(255 255 255 / .045);
+  --zv-shadow: 0 1px 0 rgb(0 0 0 / .25), 0 20px 40px -28px rgb(0 0 0 / .9);
+  --zv-nav: rgb(37 37 37 / .88);
+  --d-energy: #dfff79;
+  --d-body: #c9a9f5;
+  --d-food: #efc9e9;
+  --d-water: #9fd8f2;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --zv-bg: #1b1b1b; --zv-surface: #292929; --zv-surface-2: #333333; --zv-surface-3: #3d3d3d;
+    --zv-border: rgb(255 255 255 / .06); --zv-border-strong: rgb(255 255 255 / .12);
+    --zv-text: #f5f5f0; --zv-muted: #a3a39d; --zv-faint: #6f6f6a; --zv-accent-text: #dfff79;
+    --zv-danger: #ff8a7a; --zv-ok: #c4ec5c; --zv-warn: #f5c26b;
+    --zv-highlight: inset 0 1px 0 rgb(255 255 255 / .045);
+    --zv-shadow: 0 1px 0 rgb(0 0 0 / .25), 0 20px 40px -28px rgb(0 0 0 / .9);
+    --zv-nav: rgb(37 37 37 / .88);
+    --d-energy: #dfff79; --d-body: #c9a9f5; --d-food: #efc9e9; --d-water: #9fd8f2;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-brand: var(--zv-lime);
+  --color-lime: var(--zv-lime);
+  --color-hot: var(--zv-lime);
+  --color-lav: var(--zv-lav);
+  --color-lavd: var(--zv-lav);
+  --color-pink: var(--zv-pink);
+  --color-aqua: var(--zv-aqua);
+  --color-ink: var(--zv-ink);
+  --color-bg: var(--zv-bg);
+  --color-surface: var(--zv-surface);
+  --color-surface-2: var(--zv-surface-2);
+  --color-surface-3: var(--zv-surface-3);
+  --color-line: var(--zv-border);
+  --color-line-strong: var(--zv-border-strong);
+  --color-fg: var(--zv-text);
+  --color-muted: var(--zv-muted);
+  --color-faint: var(--zv-faint);
+  --color-accent: var(--zv-accent-text);
+  --color-danger: var(--zv-danger);
+  --color-ok: var(--zv-ok);
+  --color-warn: var(--zv-warn);
+  --color-energy: var(--d-energy);
+  --color-body: var(--d-body);
+  --color-food: var(--d-food);
+  --color-water: var(--d-water);
+  --color-move: var(--d-energy);
+  --color-ai: var(--d-body);
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+  --radius-card: 20px;
+}
+
+html { background: var(--zv-bg); }
+body {
+  background: var(--zv-bg); color: var(--zv-text); font-family: var(--font-sans); font-size: 15px; line-height: 1.45;
+  font-stretch: 100%; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+  min-height: 100dvh; overscroll-behavior-y: none; -webkit-tap-highlight-color: transparent;
+}
+#root { min-height: 100dvh; }
+::selection { background: var(--zv-lav); color: var(--zv-ink); }
+:focus-visible { outline: 2px solid var(--zv-lav); outline-offset: 2px; border-radius: 8px; }
+button, a { -webkit-user-select: none; user-select: none; }
+
+/* ───── tipografia ───── */
+.tnum { font-variant-numeric: tabular-nums; }
+/* números e títulos de marca: largura expandida (eco do wordmark) */
+.t-num { font-stretch: 122%; font-weight: 650; font-variant-numeric: tabular-nums; letter-spacing: -0.035em; line-height: .95; }
+.t-display { font-stretch: 118%; font-weight: 650; letter-spacing: -0.03em; line-height: 1.02; }
+.t-title { font-stretch: 112%; font-weight: 600; letter-spacing: -0.015em; line-height: 1.15; }
+.t-eyebrow { font-stretch: 112%; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--zv-muted); line-height: 1.2; }
+.t-unit { font-stretch: 100%; font-weight: 500; letter-spacing: 0; color: var(--zv-muted); }
+
+/* ───── superfícies ───── */
+.zv-card { background: var(--zv-surface); border: 1px solid var(--zv-border); border-radius: 20px; box-shadow: var(--zv-highlight), var(--zv-shadow); }
+.zv-well { background: var(--zv-surface-2); border-radius: 14px; }
+.zv-press { transition: transform .18s cubic-bezier(.2,.7,.2,1), background-color .2s, border-color .2s, opacity .2s; }
+.zv-press:active { transform: scale(.975); }
+.zv-hair { height: 1px; background: var(--zv-border); }
+/* destaque do painel: grafite com um brilho lima mínimo no canto (profundidade, não decoração) */
+.zv-hero {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--zv-lime) 9%, transparent) 0%, transparent 55%),
+    var(--zv-surface);
+}
+.zv-hero-lav {
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--zv-lav) 12%, transparent) 0%, transparent 55%),
+    var(--zv-surface);
+}
+
+/* ───── a lâmina (assinatura) ───── */
+.zv-blade { display: inline-block; transform: skewX(-20deg); border-radius: 2px; }
+.zv-blade-bar { clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+.zv-blade-fill { clip-path: polygon(0 0, 100% 0, calc(100% - 6px) 100%, 0 100%); }
+
+/* lista agrupada (perfil, nutrição) */
+.zv-list > * + * { border-top: 1px solid var(--zv-border); }
+
+/* ───── animações (curtas e com função) ───── */
+@keyframes zv-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.zv-rise { animation: zv-rise .38s cubic-bezier(.2,.7,.2,1) both; }
+.zv-stagger > * { animation: zv-rise .42s cubic-bezier(.2,.7,.2,1) both; }
+.zv-stagger > *:nth-child(2) { animation-delay: .04s } .zv-stagger > *:nth-child(3) { animation-delay: .08s }
+.zv-stagger > *:nth-child(4) { animation-delay: .12s } .zv-stagger > *:nth-child(5) { animation-delay: .16s }
+.zv-stagger > *:nth-child(n+6) { animation-delay: .2s }
+@keyframes zv-pop { 0% { transform: scale(.85); opacity: 0 } 100% { transform: scale(1); opacity: 1 } }
+.zv-pop { animation: zv-pop .35s cubic-bezier(.2,.8,.3,1.1) both; }
+@keyframes zv-shimmer { from { background-position: -200% 0 } to { background-position: 200% 0 } }
+.zv-skeleton { background: linear-gradient(90deg, var(--zv-surface-2) 25%, var(--zv-surface-3) 50%, var(--zv-surface-2) 75%); background-size: 200% 100%; animation: zv-shimmer 1.4s linear infinite; }
+@keyframes zv-pulse-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--zv-lime) 55%, transparent); } 100% { box-shadow: 0 0 0 10px transparent; } }
+.zv-pulse { animation: zv-pulse-ring 1.6s ease-out infinite; }
+@keyframes zv-blink { 0%, 80%, 100% { opacity: .25 } 40% { opacity: 1 } }
+.zv-dot { animation: zv-blink 1.2s infinite; }
+@keyframes zv-grow { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes zv-grow-y { from { transform: scaleY(0) } to { transform: scaleY(1) } }
+.zv-grow { transform-origin: left; animation: zv-grow .8s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes zv-wave { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+.zv-wave { animation: zv-wave 6s linear infinite; }
+.zv-wave-slow { animation: zv-wave 10s linear infinite reverse; }
+.zv-float, .zv-bob { animation: none; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}
+
+/* Leaflet */
+.leaflet-container { background: #202020; font-family: var(--font-sans); border-radius: inherit; }
+:root[data-theme="dark"] .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.72) contrast(.95) saturate(.4); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) brightness(.72) contrast(.95) saturate(.4); } }
+.leaflet-control-attribution { font-size: 9px !important; background: rgb(0 0 0 / .45) !important; color: #bbb !important; }
+.leaflet-control-attribution a { color: #ddd !important; }
+.map-light .leaflet-tile-pane { filter: none !important; }
+
+/* compatibilidade com componentes compartilhados de src/components/move */
+.text-hotc { color: var(--zv-accent-text); }
+.card-dark { background: var(--zv-surface); }
+.bg-brand { background: var(--zv-lime); color: var(--zv-ink); }

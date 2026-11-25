@@ -55,7 +55,7 @@ export async function buildContext(opts: { includeRecipes?: boolean } = {}): Pro
   const p = await db.profile.get(1);
   if (!p || !p.consentAi) return "O usuário NÃO autorizou compartilhar dados do perfil. Responda de forma geral e peça que ative em Configurações se quiser respostas personalizadas.";
   const today = localDate();
-  const [ms, es, ws, acts] = await Promise.all([db.measurements.orderBy("date").toArray(), db.entries.where("date").aboveOrEqual(addDays(today, -6)).toArray(), db.water.where("date").aboveOrEqual(addDays(today, -6)).toArray(), db.activities.orderBy("startedAt").reverse().limit(5).toArray()]);
+  const [ms, es, ws, acts] = await Promise.all([db.measurements.orderBy("date").toArray(), db.entries.where("date").aboveOrEqual(addDays(today, -6)).toArray(), db.water.where("date").aboveOrEqual(addDays(today, -6)).toArray(), db.activities.orderBy("started_at").reverse().limit(5).toArray()]);
   const weight = [...ms].reverse().find((m) => m.weightKg != null)?.weightKg ?? p.startWeightKg;
   const tm = consumed(es.filter((e) => e.date === today));
   const days = new Set(es.filter((e) => e.status === "consumed").map((e) => e.date));

@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { RunnerArt } from "../ui";
 import { ZennvyLogo } from "@/components/brand/ZennvyLogo";
-import { Button } from "@/components/ui/Button";
-import { Checkbox, Field, Input, Select, Textarea } from "@/components/ui/Form";
-import { Notice } from "@/components/ui/Notice";
+import { Button } from "../ds/Button";
+import { Checkbox, Field, Input, Select, Textarea } from "../ds/Form";
+import { Notice } from "../ds/Notice";
 import { ACTIVITY_LEVELS, ageFromBirthDate, estimateGoals, estimateWaterGoalMl, type ActivityLevel, type Objective } from "@/modules/nutrition/energy";
 import { db, localDate } from "../db";
 
@@ -40,36 +39,36 @@ export function Onboarding() {
   }
 
   return (
-    <main className="relative mx-auto min-h-dvh max-w-lg px-4 pb-10 pt-6">
+    <main className="relative mx-auto min-h-dvh max-w-lg px-5 pb-10 pt-[max(1.5rem,calc(env(safe-area-inset-top)+1rem))]">
       
-      <section className="card-lime relative mb-5 overflow-hidden rounded-[28px] p-6 pt-8">
-        <ZennvyLogo size={40} mono="#141414" className="mb-8" />
-        <h1 className="text-[30px] font-bold leading-[1.1]">Seu corpo em movimento. Medido de verdade.</h1>
-        <p className="mt-3 max-w-[85%] text-[15px] text-black/70">Treinos com GPS, alimentação, água e evolução — tudo no seu celular.</p>
-        <RunnerArt className="pointer-events-none absolute -bottom-3 right-2 h-[130px] w-[130px] text-black/85" />
+      <section className="relative mb-6 px-1 pt-4">
+        <ZennvyLogo size={34} className="mb-10" />
+        <p className="t-eyebrow flex items-center gap-2"><span className="zv-blade h-2.5 w-1.5 bg-lime" aria-hidden />Premium Health</p>
+        <h1 className="t-display mt-3 text-[34px]">Seu corpo em movimento. <span className="text-accent">Medido de verdade.</span></h1>
+        <p className="mt-3 max-w-[34ch] text-[15px] text-muted">Treinos com GPS, alimentação, água e evolução — tudo no seu celular, sem conta e sem servidor.</p>
       </section>
-      <div className="zv-rise space-y-6 rounded-card border border-line bg-surface p-5 shadow-[var(--zv-shadow)]">
-        <ol className="flex gap-1.5">{STEPS.map((s, i) => (<li key={s} className="flex-1"><div className={`h-1.5 rounded-full transition-all duration-500 ${i <= step ? "bg-brand" : "bg-surface-2"}`} /><span className={`mt-1.5 block text-[10px] font-semibold uppercase tracking-wider ${i === step ? "text-fg" : "text-muted"}`}>{s}</span></li>))}</ol>
-        {step === 0 && <section className="space-y-4"><h2 className="text-2xl font-bold">Vamos nos conhecer</h2>
+      <div className="zv-card zv-rise space-y-6 p-5">
+        <ol className="flex gap-1.5">{STEPS.map((s, i) => (<li key={s} className="flex-1"><div className={`zv-blade-bar h-1.5 transition-colors duration-500 ${i <= step ? "bg-lime" : "bg-surface-3"}`} /><span className={`mt-2 block truncate text-[10px] font-semibold uppercase tracking-wider ${i === step ? "text-fg" : "text-faint"}`}>{s}</span></li>))}</ol>
+        {step === 0 && <section className="space-y-4"><h2 className="t-title text-[22px]">Vamos nos conhecer</h2>
           <Field label="Nome" htmlFor="n"><Input id="n" {...text("name")} /></Field>
           <div className="grid grid-cols-2 gap-3"><Field label="Nascimento" htmlFor="b" hint="Idade calculada automaticamente."><Input id="b" type="date" max={localDate()} {...text("birth")} /></Field>
             <Field label="Sexo" htmlFor="s" hint="Só para estimativas fisiológicas."><Select id="s" {...text("sex")}><option value="female">Feminino</option><option value="male">Masculino</option><option value="unspecified">Prefiro não informar</option></Select></Field></div>
           <Field label="Altura (cm)" htmlFor="h"><Input id="h" inputMode="decimal" {...text("height")} /></Field></section>}
-        {step === 1 && <section className="space-y-4"><h2 className="text-2xl font-bold">Peso e objetivo</h2>
+        {step === 1 && <section className="space-y-4"><h2 className="t-title text-[22px]">Peso e objetivo</h2>
           <div className="grid grid-cols-3 gap-3"><Field label="Atual (kg)" htmlFor="w"><Input id="w" inputMode="decimal" {...text("weight")} /></Field><Field label="Inicial (kg)" htmlFor="sw"><Input id="sw" inputMode="decimal" {...text("startW")} /></Field><Field label="Desejado (kg)" htmlFor="gw"><Input id="gw" inputMode="decimal" {...text("goalW")} /></Field></div>
           <Field label="Objetivo" htmlFor="o"><Select id="o" {...text("objective")}><option value="lose">Emagrecer</option><option value="maintain">Manter o peso</option><option value="gain">Ganhar massa / peso</option></Select></Field>
           <Field label="Nível de atividade" htmlFor="l"><Select id="l" {...text("level")}>{ACTIVITY_LEVELS.map((l) => <option key={l.id} value={l.id}>{l.label}</option>)}</Select></Field>
           <Field label="Objetivos pessoais" htmlFor="p"><Textarea id="p" {...text("personal")} /></Field></section>}
-        {step === 2 && <section className="space-y-4"><h2 className="text-2xl font-bold">Medidas (cm)</h2><p className="text-sm text-muted">Opcional.</p>
+        {step === 2 && <section className="space-y-4"><h2 className="t-title text-[22px]">Medidas (cm)</h2><p className="text-sm text-muted">Opcional.</p>
           <div className="grid grid-cols-2 gap-3">{([["waist", "Cintura"], ["abdomen", "Abdômen"], ["hip", "Quadril"], ["chest", "Peito"], ["arm", "Braços"], ["thigh", "Coxas"], ["calf", "Panturrilhas"]] as const).map(([k, l]) => <Field key={k} label={l} htmlFor={k}><Input id={k} inputMode="decimal" {...text(k)} /></Field>)}</div></section>}
-        {step === 3 && <section className="space-y-4"><h2 className="text-2xl font-bold">Saúde e rotina</h2><Notice>Apenas contexto. O ZENNVY nunca prescreve medicamentos, doses ou dietas.</Notice>
+        {step === 3 && <section className="space-y-4"><h2 className="t-title text-[22px]">Saúde e rotina</h2><Notice>Apenas contexto. O ZENNVY nunca prescreve medicamentos, doses ou dietas.</Notice>
           <Field label="Utiliza tirzepatida (Mounjaro)?" htmlFor="t"><Select id="t" {...text("tirz")}><option value="no">Não</option><option value="yes">Sim</option></Select></Field>
           {f.tirz === "yes" && <Field label="Dosagem informada pelo seu médico" htmlFor="d" hint="Apenas registro."><Input id="d" {...text("dose")} /></Field>}
           <Field label="Outros medicamentos" htmlFor="om"><Input id="om" {...text("other")} /></Field>
           <Field label="Restrições alimentares" htmlFor="r" hint="Separe por vírgula."><Input id="r" {...text("restr")} /></Field>
           <Checkbox label="Faço acompanhamento nutricional" checked={f.followup} onChange={(e) => set("followup", e.target.checked)} />
           <Checkbox label="Pratico atividades físicas" checked={f.practices} onChange={(e) => set("practices", e.target.checked)} /></section>}
-        {step === 4 && <section className="space-y-3"><h2 className="text-2xl font-bold">Privacidade</h2>
+        {step === 4 && <section className="space-y-3"><h2 className="t-title text-[22px]">Privacidade</h2>
           <Notice kind="ok">Seus dados ficam <b>somente neste aparelho</b>. Não há conta nem servidor do ZENNVY. Você pode exportar ou apagar tudo em Configurações.</Notice>
           <Checkbox label="Permitir que a Zennvy AI use meu perfil e registros" description="O contexto que você autorizar é enviado ao Google Gemini apenas quando você conversa ou pede uma análise." checked={f.ai} onChange={(e) => set("ai", e.target.checked)} />
           <Checkbox label="Incluir meus medicamentos no contexto da IA" description="A IA nunca prescreve, altera doses ou recomenda interrupção." checked={f.med} onChange={(e) => set("med", e.target.checked)} /></section>}

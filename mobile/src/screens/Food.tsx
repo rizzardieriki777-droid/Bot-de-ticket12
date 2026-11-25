@@ -1,11 +1,12 @@
 import { useLiveQuery } from "dexie-react-hooks";
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { Button } from "@/components/ui/Button";
-import { Card, EmptyState, PageHeader, SectionTitle } from "@/components/ui/Card";
-import { Field, Input, Select, Textarea } from "@/components/ui/Form";
-import { EstimateBadge, Notice } from "@/components/ui/Notice";
-import { ProgressBar } from "@/components/ui/Progress";
+import { Button, LinkButton } from "../ds/Button";
+import { Card, EmptyState, PageHeader, SectionHead, SectionTitle } from "../ds/Card";
+import { Package, Plus } from "lucide-react";
+import { Field, Input, Select, Textarea } from "../ds/Form";
+import { EstimateBadge, Notice } from "../ds/Notice";
+import { ProgressBar } from "../ds/Progress";
 import { FOOD_CATEGORIES_LIST } from "../lib/categories";
 import { CONFIDENCE_LABEL, SOURCE_LABEL, nutrientsOf, type Food } from "@/modules/foods/types";
 import { isValidGtin, normalizeBarcode } from "@/modules/foods/gtin";
@@ -21,10 +22,10 @@ import { useEntries, useProfile } from "../lib/hooks";
 
 function FoodCard({ f }: { f: Food }) {
   return (
-    <Link to={`/food/${f.id}`} className="card-lift flex flex-col overflow-hidden rounded-3xl border border-line bg-surface">
-      <div className="relative aspect-[4/3] bg-white">{f.image_url ? <img src={f.image_url} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-3" /> : <div className="grid size-full place-items-center text-3xl">🥫</div>}
-        <span className="absolute bottom-2 right-2 rounded-full px-2.5 py-1 text-[11px] font-bold text-[#06101f]" style={{ background: "var(--c-food)" }}>{f.kcal_100g != null ? Math.round(f.kcal_100g) : "—"} kcal</span></div>
-      <div className="min-w-0 p-3"><p className="line-clamp-2 text-sm font-bold leading-snug">{f.name}</p><p className="mt-0.5 truncate text-xs text-muted">{f.brand ?? f.category ?? "—"}</p></div>
+    <Link to={`/food/${f.id}`} className="zv-card zv-press flex flex-col overflow-hidden p-0">
+      <div className="relative m-1.5 aspect-[4/3] overflow-hidden rounded-[14px] bg-white">{f.image_url ? <img src={f.image_url} alt="" loading="lazy" className="absolute inset-0 size-full object-contain p-3" /> : <div className="grid size-full place-items-center bg-surface-2 text-faint"><Package className="size-8" strokeWidth={1.5} aria-hidden /></div>}
+        <span className="tnum absolute bottom-1.5 right-1.5 rounded-[8px] bg-[#1b1b1b]/90 px-2 py-1 text-[11px] font-semibold text-white">{f.kcal_100g != null ? Math.round(f.kcal_100g) : "—"} kcal</span></div>
+      <div className="min-w-0 px-3 pb-3 pt-1.5"><p className="line-clamp-2 text-[13.5px] font-semibold leading-snug">{f.name}</p><p className="mt-0.5 truncate text-xs text-muted">{f.brand ?? f.category ?? "—"}</p></div>
     </Link>
   );
 }
@@ -37,12 +38,12 @@ export function FoodList() {
   async function run(e?: React.FormEvent) { e?.preventDefault(); if (q.trim().length < 2) return; setSearched(true); setList(await searchFoods(q, cat)); }
   return (
     <div className="space-y-4">
-      <header className="flex items-end justify-between gap-3"><div><h1 className="text-[28px] font-semibold leading-tight">Alimentos</h1><p className="mt-2 text-sm text-muted">{total.toLocaleString("pt-BR")} produtos · fonte e data em cada dado</p></div><Link to="/food/new" className="bg-brand whitespace-nowrap rounded-full px-4 py-2.5 text-sm font-bold shadow-[0_8px_20px_-8px_rgb(139_92_246/.9)] active:scale-95 transition">+ Cadastrar</Link></header>
+      <PageHeader back={{ to: "/plano", label: "Nutrição" }} eyebrow="Zennvy Food" title="Alimentos" subtitle={`${total.toLocaleString("pt-BR")} produtos · fonte e data em cada dado`} action={<LinkButton to="/food/new" size="sm"><Plus className="size-4" strokeWidth={2.2} aria-hidden />Cadastrar</LinkButton>} />
       <Card className="space-y-3"><form className="flex gap-2" onSubmit={run}><Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nome ou marca (ex.: aveia, Nestlé)" aria-label="Buscar alimento" /><Button type="submit">Buscar</Button></form>
         <BarcodeBox />
-        <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none]"><Chip active={!cat} onClick={() => setCat(null)}>Todas</Chip>{FOOD_CATEGORIES_LIST.map((c) => <Chip key={c} active={cat === c} color="var(--c-food)" onClick={() => setCat(c)}>{c}</Chip>)}</div></Card>
-      <SectionTitle>{searched ? `Resultados para “${q}”` : "Em destaque"}</SectionTitle>
-      {list.length === 0 ? <EmptyState title={searched ? "Nada encontrado" : "Sem itens"} description="Busque pelo código de barras (consulta o Open Food Facts quando há internet) ou cadastre a partir da embalagem." /> : <div className="zv-stagger grid grid-cols-2 gap-3">{list.map((f) => <FoodCard key={f.id} f={f} />)}</div>}
+        <div className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 pb-1"><Chip active={!cat} onClick={() => setCat(null)}>Todas</Chip>{FOOD_CATEGORIES_LIST.map((c) => <Chip key={c} active={cat === c} color="var(--c-food)" onClick={() => setCat(c)}>{c}</Chip>)}</div></Card>
+      <SectionHead title={searched ? `Resultados para “${q}”` : "Em destaque"} />
+      {list.length === 0 ? <EmptyState icon={Package} title={searched ? "Nada encontrado" : "Sem itens"} description="Busque pelo código de barras (consulta o Open Food Facts quando há internet) ou cadastre a partir da embalagem." /> : <div className="zv-stagger grid grid-cols-2 gap-3">{list.map((f) => <FoodCard key={f.id} f={f} />)}</div>}
       <p className="text-xs text-muted">Dados: Open Food Facts (ODbL) e cadastros seus. Podem conter erros — confira a embalagem.</p>
     </div>
   );
@@ -69,16 +70,15 @@ export function FoodDetail() {
   const f1 = (v: number | null) => (v == null ? "—" : v.toLocaleString("pt-BR", { maximumFractionDigits: 1 }));
   return (
     <div className="space-y-4">
-      <button onClick={() => nav(-1)} className="text-sm text-muted underline">← Voltar</button>
-      <PageHeader title={food.name} subtitle={[food.brand, food.category, food.barcode && `EAN ${food.barcode}`].filter(Boolean).join(" · ")} />
-      {food.image_url && <Card className="bg-white p-2"><img src={food.image_url} alt={`Embalagem de ${food.name}`} className="mx-auto max-h-56 object-contain" /></Card>}
+      <PageHeader back={{ label: "Voltar" }} eyebrow={food.brand ?? "Alimento"} title={food.name} subtitle={[food.brand, food.category, food.barcode && `EAN ${food.barcode}`].filter(Boolean).join(" · ")} />
+      {food.image_url && <div className="overflow-hidden rounded-[20px] bg-white p-3"><img src={food.image_url} alt={`Embalagem de ${food.name}`} className="mx-auto max-h-52 object-contain" /></div>}
       <Card>
         <SectionTitle>Quanto você vai consumir?</SectionTitle>
         <div className="mb-3 flex flex-wrap items-end gap-3"><label className="block"><span className="mb-1.5 block text-sm font-semibold">Quantidade ({u})</span><Input type="number" inputMode="decimal" min={1} max={5000} step="any" value={g || ""} onChange={(e) => setGrams(Number(e.target.value))} className="w-32" /></label>
-          <div className="flex flex-wrap gap-1.5">{presets.map((p) => <button key={p.label} type="button" onClick={() => setGrams(p.grams)} className={`rounded-full border px-3 py-1.5 text-xs font-bold ${g === p.grams ? "border-transparent bg-brand" : "border-line text-muted"}`}>{p.label}</button>)}</div></div>
-        <div className="grid grid-cols-2 gap-3">{([["Calorias", current.macros.kcal, "kcal", share.kcal], ["Proteínas", current.macros.protein, "g", share.protein], ["Carboidratos", current.macros.carbs, "g", share.carbs], ["Gorduras", current.macros.fat, "g", share.fat]] as const).map(([l, v, un, s]) => (<div key={l} className="rounded-xl bg-surface-2 p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</p><p className="tnum mt-1 text-2xl font-bold">{v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}<span className="ml-1 text-xs text-muted">{un}</span></p><p className="text-[11px] text-muted">{goals ? `${s ?? "—"}% da meta diária` : "sem meta"}</p>{goals && s != null && <ProgressBar value={s} max={100} className="mt-1.5 h-1" label={l} />}</div>))}</div>
+          <div className="flex flex-wrap gap-1.5">{presets.map((p) => <button key={p.label} type="button" onClick={() => setGrams(p.grams)} className={`zv-press rounded-[10px] border px-3 py-1.5 text-xs font-semibold ${g === p.grams ? "border-transparent bg-fg text-bg" : "border-line-strong text-muted"}`}>{p.label}</button>)}</div></div>
+        <div className="grid grid-cols-2 gap-3">{([["Calorias", current.macros.kcal, "kcal", share.kcal], ["Proteínas", current.macros.protein, "g", share.protein], ["Carboidratos", current.macros.carbs, "g", share.carbs], ["Gorduras", current.macros.fat, "g", share.fat]] as const).map(([l, v, un, s]) => (<div key={l} className="zv-well p-3"><p className="text-[11px] font-medium text-muted">{l}</p><p className="t-num mt-1.5 text-[22px]">{v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}<span className="ml-1 text-xs text-muted">{un}</span></p><p className="text-[11px] text-muted">{goals ? `${s ?? "—"}% da meta diária` : "sem meta"}</p>{goals && s != null && <ProgressBar value={s} max={100} className="mt-1.5 h-1" label={l} />}</div>))}</div>
         {current.missing.length > 0 && <Notice kind="warn" className="mt-3">A fonte não informa: {current.missing.join(", ")} (contados como 0).</Notice>}
-        <div className="mt-4 rounded-xl border border-line p-3"><div className="mb-2 flex items-center gap-2"><b className="text-sm">Simulação de cenários</b><EstimateBadge>Simulação, não prescrição</EstimateBadge></div>
+        <div className="mt-4 rounded-[14px] border border-line-strong p-3.5"><div className="mb-2 flex items-center gap-2"><b className="text-sm">Simulação de cenários</b><EstimateBadge>Simulação, não prescrição</EstimateBadge></div>
           {goals ? <div className="overflow-x-auto"><table className="w-full min-w-[360px] text-sm"><thead><tr className="text-left text-[11px] uppercase text-muted"><th className="pb-1">Porção</th><th className="pb-1 text-right">kcal</th><th className="pb-1 text-right">% dia</th><th className="pb-1 text-right">Sobra</th></tr></thead><tbody className="divide-y divide-line">{scen.map((s) => (<tr key={s.label} onClick={() => setGrams(s.grams)}><td className="py-1.5 font-medium">{s.label}</td><td className="tnum py-1.5 text-right">{s.macros.kcal}</td><td className="tnum py-1.5 text-right">{s.share.kcal ?? "—"}%</td><td className={`tnum py-1.5 text-right ${s.remainingAfter && s.remainingAfter.kcal < 0 ? "text-danger" : ""}`}>{s.remainingAfter ? `${s.remainingAfter.kcal}` : "—"}</td></tr>))}</tbody></table></div> : <p className="text-sm text-muted">Defina metas em Configurações para comparar com o seu dia.</p>}
           {fill != null && <p className="mt-2 text-xs text-muted">Conta simples: o saldo calórico de hoje equivale a <b className="tnum text-fg">{fill} {u}</b> deste alimento. É aritmética, não recomendação.</p>}
           {goals?.source === "estimated" && <p className="mt-1 text-xs text-muted">Metas estimadas — com nutricionista, siga as orientações do profissional.</p>}</div>
@@ -116,12 +116,12 @@ export function FoodNew() {
   }
   const num_ = (k: string, l: string, req = false) => <Field label={l} htmlFor={k}><Input id={k} inputMode="decimal" required={req} value={f[k] ?? ""} onChange={set(k)} /></Field>;
   return (
-    <div className="space-y-4"><Link to="/food" className="text-sm text-muted underline">← Zennvy Food</Link><PageHeader title="Cadastrar produto" subtitle="Copie da embalagem, coluna “por 100 g/ml”." />
+    <div className="space-y-4"><PageHeader back={{ to: "/food", label: "Alimentos" }} eyebrow="Zennvy Food" title="Cadastrar produto" subtitle="Copie da embalagem, coluna “por 100 g/ml”." />
       <Card><form className="space-y-4" onSubmit={save}>
         <Field label="Nome" htmlFor="name"><Input id="name" required value={f.name ?? ""} onChange={set("name")} /></Field>
         <div className="grid grid-cols-3 gap-3"><Field label="Marca" htmlFor="brand"><Input id="brand" value={f.brand ?? ""} onChange={set("brand")} /></Field><Field label="Cód. barras" htmlFor="barcode"><Input id="barcode" inputMode="numeric" value={f.barcode ?? ""} onChange={set("barcode")} /></Field><Field label="Por 100…" htmlFor="per_unit"><Select id="per_unit" value={f.per_unit} onChange={set("per_unit")}><option value="g">g</option><option value="ml">ml</option></Select></Field></div>
         <div className="grid grid-cols-2 gap-3">{num_("kcal", "Calorias (kcal)", true)}{num_("p", "Proteínas (g)", true)}{num_("c", "Carboidratos (g)", true)}{num_("g", "Gorduras (g)", true)}{num_("sug", "Açúcares (g)")}{num_("sat", "Saturadas (g)")}{num_("fib", "Fibras (g)")}{num_("sod", "Sódio (mg)")}{num_("serv", "Porção (g/ml)")}<Field label="Descrição da porção" htmlFor="servd"><Input id="servd" value={f.servd ?? ""} onChange={set("servd")} /></Field></div>
         <Field label="Ingredientes" htmlFor="ing"><Textarea id="ing" value={f.ingredients ?? ""} onChange={set("ingredients")} /></Field>
-        {err && <Notice kind="error">{err}</Notice>}<Button type="submit">Salvar produto</Button><p className="text-xs text-muted">Fica só no seu aparelho, marcado como “informado por usuário”.</p></form></Card></div>
+        {err && <Notice kind="error">{err}</Notice>}<Button type="submit" size="lg" className="w-full">Salvar produto</Button><p className="text-xs text-muted">Fica só no seu aparelho, marcado como “informado por usuário”.</p></form></Card></div>
   );
 }

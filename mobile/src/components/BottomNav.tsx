@@ -1,35 +1,34 @@
-import { ChartNoAxesColumn, ChefHat, House, User } from "lucide-react";
-import { DumbbellIcon } from "../ui";
+import { Apple, ChartSpline, House, UserRound } from "lucide-react";
 import clsx from "clsx";
 import { Link, useLocation } from "react-router-dom";
+import { MoveIcon } from "../ds/icons";
 
 const ITEMS = [
   { to: "/dashboard", label: "Início", icon: House, match: ["/dashboard"] },
-  { to: "/body", label: "Evolução corporal", icon: ChartNoAxesColumn, match: ["/body"] },
-  { to: "/move", label: "Zennvy Move", icon: DumbbellIcon, match: ["/move"] },
-  { to: "/plano", label: "Plano: receitas, alimentos, diário e IA", icon: ChefHat, match: ["/plano", "/recipes", "/food", "/diary", "/water", "/ai", "/meds"] },
-  { to: "/settings", label: "Perfil e configurações", icon: User, match: ["/settings"] },
+  { to: "/body", label: "Evolução", icon: ChartSpline, match: ["/body"] },
+  { to: "/move", label: "Move", icon: MoveIcon, match: ["/move"] },
+  { to: "/plano", label: "Nutrição", icon: Apple, match: ["/plano", "/recipes", "/food", "/diary", "/water", "/ai", "/meds"] },
+  { to: "/settings", label: "Perfil", icon: UserRound, match: ["/settings"] },
 ] as const;
 
 /**
- * Navegação inferior da referência: círculos individuais (#F2F2F2) com halo branco que se fundem numa
- * cápsula ondulada; o item ativo vira lavanda (#BFA3FC) com ícone preenchido.
+ * Navegação inferior: barra compacta em grafite translúcido, ícones de traço único e rótulos curtos.
+ * Seleção discreta: ícone e rótulo acendem e uma lâmina lima (o traço do símbolo Z) marca o topo.
  */
 export function BottomNav() {
   const { pathname } = useLocation();
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center bg-gradient-to-t from-bg via-bg/85 to-transparent px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-8">
-      <nav aria-label="Principal" className="pointer-events-auto relative w-full max-w-[420px]">
-        <span aria-hidden className="absolute inset-x-5 top-1/2 h-[50px] -translate-y-1/2 rounded-full bg-white shadow-[0_14px_30px_-12px_rgb(0_0_0/.55)]" />
-        <ul className="relative flex items-center justify-between px-1">
+    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(10px,env(safe-area-inset-bottom))] pt-6" style={{ background: "linear-gradient(to top, var(--zv-bg) 35%, transparent)" }}>
+      <nav aria-label="Principal" className="pointer-events-auto w-full max-w-[440px] rounded-[22px] border border-line bg-[var(--zv-nav)] shadow-[var(--zv-highlight),0_18px_40px_-16px_rgb(0_0_0/.6)] backdrop-blur-xl">
+        <ul className="flex">
           {ITEMS.map(({ to, label, icon: Icon, match }) => {
             const active = match.some((m) => pathname === m || pathname.startsWith(`${m}/`));
             return (
-              <li key={to}>
-                <Link to={to} aria-label={label} title={label} aria-current={active ? "page" : undefined} className="grid size-[68px] place-items-center rounded-full bg-white transition active:scale-90">
-                  <span className={clsx("grid size-[56px] place-items-center rounded-full text-[#141414] transition-colors duration-300", active ? "bg-lavd" : "bg-[#f2f2f2]")}>
-                    <Icon className="size-[27px]" strokeWidth={active ? 2.4 : 1.8} fill={active && to === "/dashboard" ? "currentColor" : "none"} aria-hidden />
-                  </span>
+              <li key={to} className="flex-1">
+                <Link to={to} aria-current={active ? "page" : undefined} className={clsx("group relative flex h-[60px] flex-col items-center justify-center gap-[5px] transition-colors duration-200", active ? "text-fg" : "text-faint hover:text-muted")}>
+                  <span aria-hidden className={clsx("zv-blade absolute top-0 h-[3px] w-5 bg-lime transition-all duration-300", active ? "opacity-100" : "w-0 opacity-0")} />
+                  <Icon className="size-[22px] transition-transform duration-200 group-active:scale-90" strokeWidth={active ? 2 : 1.75} aria-hidden />
+                  <span className={clsx("text-[10.5px] leading-none tracking-[.01em]", active ? "font-semibold" : "font-medium")}>{label}</span>
                 </Link>
               </li>
             );

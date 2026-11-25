@@ -18,7 +18,7 @@ import { Settings } from "./screens/Settings";
 function Shell() {
   const { pathname } = useLocation();
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-[460px] px-4 pb-40 pt-[max(1rem,env(safe-area-inset-top))] md:max-w-3xl md:px-8 lg:max-w-4xl">
+    <div className="mx-auto min-h-dvh w-full max-w-[480px] px-5 pb-32 pt-[max(1.25rem,calc(env(safe-area-inset-top)+0.75rem))] md:max-w-3xl md:px-8 lg:max-w-4xl">
       <div key={pathname} className="zv-rise"><Outlet /></div>
       <BottomNav />
     </div>

@@ -40,44 +40,44 @@ export function ProductImg({ src, className }: { src: string | null | undefined;
 /** Cartão-foto (receitas): foto cheia com gradiente escuro por baixo do texto. */
 export function PhotoCard({ name, children, className, tint }: { name: string | string[]; children: ReactNode; className?: string; tint?: string }) {
   return (
-    <div className={clsx("group relative isolate overflow-hidden rounded-[24px] card-lift", className)}>
-      <Photo name={name} tint={tint ?? "from-[#d7bdf9]/50 to-[#ecfc90]/40"} className="absolute inset-0 -z-10 transition duration-700 group-hover:scale-105" />
-      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/85 via-black/35 to-black/0" aria-hidden />
+    <div className={clsx("group relative isolate overflow-hidden rounded-[20px] zv-press", className)}>
+      <Photo name={name} tint={tint ?? "from-[#c9a9f5]/30 to-[#dfff79]/20"} className="absolute inset-0 -z-10 transition duration-700 group-hover:scale-105" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black/90 via-black/40 to-black/0" aria-hidden />
       <div className="relative flex h-full flex-col justify-end p-5 text-white">{children}</div>
     </div>
   );
 }
 
-/** Pílula de ícone nos cards pastéis (ícone escuro sobre círculo translúcido). */
-export function IconTile({ icon: Icon, size = 44, tone = "dark" }: { icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>; size?: number; tone?: "dark" | "lime" | "lav" }) {
-  const bg = tone === "lime" ? "var(--zv-lime)" : tone === "lav" ? "var(--zv-lav)" : "var(--zv-surface-2)";
-  return <span className="grid shrink-0 place-items-center rounded-full" style={{ width: size, height: size, background: bg, color: tone === "dark" ? "var(--zv-text)" : "#141414" }}><Icon className="size-[50%]" aria-hidden /></span>;
+/** Ícone em poço quadrado (12 px de raio). `tone` só colore quando há significado. */
+export function IconTile({ icon: Icon, size = 40, tone = "dark" }: { icon: React.ComponentType<{ className?: string; strokeWidth?: number; "aria-hidden"?: boolean }>; size?: number; tone?: "dark" | "lime" | "lav" | "pink" }) {
+  const bg = tone === "lime" ? "var(--zv-lime)" : tone === "lav" ? "var(--zv-lav)" : tone === "pink" ? "var(--zv-pink)" : "var(--zv-surface-2)";
+  return <span className="grid shrink-0 place-items-center rounded-[12px]" style={{ width: size, height: size, background: bg, color: tone === "dark" ? "var(--zv-text)" : "#141414" }}><Icon className="size-[48%]" strokeWidth={1.75} aria-hidden /></span>;
 }
 
-/** Controle segmentado (abas/filtros): selecionado = branco com texto escuro, como na referência. */
+/** Controle segmentado: trilho em poço, opção ativa elevada. */
 export function Segmented<T extends string | number>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: ReactNode }[]; className?: string }) {
   return (
-    <div role="tablist" className={clsx("inline-flex max-w-full gap-1 overflow-x-auto rounded-full bg-surface-2 p-1 [scrollbar-width:none]", className)}>
+    <div role="tablist" className={clsx("no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-[14px] bg-surface-2 p-1", className)}>
       {options.map((o) => (
-        <button key={String(o.value)} role="tab" aria-selected={o.value === value} onClick={() => onChange(o.value)} className={clsx("shrink-0 whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium transition active:scale-95", o.value === value ? "bg-white text-[#141414] shadow" : "text-muted hover:text-fg")}>{o.label}</button>
+        <button key={String(o.value)} role="tab" aria-selected={o.value === value} onClick={() => onChange(o.value)} className={clsx("zv-press flex-1 shrink-0 whitespace-nowrap rounded-[10px] px-3.5 py-2 text-[13px] font-semibold", o.value === value ? "bg-surface text-fg shadow-[var(--zv-highlight),0_2px_8px_-2px_rgb(0_0_0/.35)]" : "text-muted hover:text-fg")}>{o.label}</button>
       ))}
     </div>
   );
 }
 
-/** Chip simples de filtro (receitas, categorias). */
+/** Chip de filtro: neutro; selecionado inverte (texto escuro sobre claro). */
 export function Chip({ active, children, onClick }: { active?: boolean; children: ReactNode; onClick?: () => void; color?: string }) {
-  return <button onClick={onClick} className={clsx("shrink-0 rounded-full px-3.5 py-2 text-[13px] font-medium transition active:scale-95", active ? "bg-white text-[#141414]" : "bg-surface-2 text-muted hover:text-fg")}>{children}</button>;
+  return <button onClick={onClick} aria-pressed={!!active} className={clsx("zv-press shrink-0 rounded-[10px] border px-3 py-[7px] text-[13px] font-medium", active ? "border-transparent bg-fg text-bg" : "border-line-strong text-muted hover:text-fg")}>{children}</button>;
 }
 
-/** Botão circular escuro (sino, menu, voltar). */
+/** Botão de ícone do cabeçalho. */
 export function RoundBtn({ children, label, onClick, className }: { children: ReactNode; label: string; onClick?: () => void; className?: string }) {
-  return <button aria-label={label} onClick={onClick} className={clsx("relative grid size-11 place-items-center rounded-full bg-surface-2 text-fg transition active:scale-90", className)}>{children}</button>;
+  return <button aria-label={label} onClick={onClick} className={clsx("zv-press relative grid size-10 place-items-center rounded-[12px] border border-line bg-surface text-fg", className)}>{children}</button>;
 }
 
-/** Cartão-título de seção com imagem decorativa (lima/lav/rosa). */
+/** Cartão de destaque (grafite com halo lima). */
 export function Hero({ children, className }: { children: ReactNode; className?: string }) {
-  return <section className={clsx("card-lime relative overflow-hidden rounded-[24px] p-5", className)}>{children}</section>;
+  return <section className={clsx("zv-card zv-hero relative overflow-hidden p-5", className)}>{children}</section>;
 }
 
 /** Mascote da Zennvy AI (ilustração própria em SVG). */

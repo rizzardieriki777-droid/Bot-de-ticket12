@@ -43,6 +43,9 @@ class ZennvyDB extends Dexie {
       profile: "id", measurements: "++id,date", foods: "id,barcode,source,category", entries: "++id,date,meal",
       water: "++id,date", activities: "++id,startedAt,type", favRecipes: "recipeId", favMeals: "++id", ai: "++id,ts", meta: "key",
     });
+    // v2: o índice v1 apontava para "startedAt", mas as atividades são gravadas com "started_at" —
+    // por isso o histórico ficava vazio. Indexa o campo real (os dados existentes são preservados).
+    this.version(2).stores({ activities: "++id,started_at,type" });
   }
 }
 export const db = new ZennvyDB();

@@ -1,9 +1,9 @@
 import { ScanBarcode } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Form";
-import { Notice } from "@/components/ui/Notice";
+import { Button } from "../ds/Button";
+import { Input } from "../ds/Form";
+import { Notice } from "../ds/Notice";
 import { lookupBarcode } from "../lib/search";
 
 interface Det { detect(src: CanvasImageSource): Promise<{ rawValue: string }[]> }

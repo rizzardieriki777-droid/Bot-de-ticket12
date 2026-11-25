@@ -15,10 +15,10 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
   if (!open) return null;
   return (
     <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center" role="dialog" aria-modal="true" aria-label={title}>
-      <button aria-label="Fechar" className="absolute inset-0 bg-black/60 backdrop-blur-[2px]" onClick={onClose} />
-      <div ref={ref} tabIndex={-1} className="zv-rise relative max-h-[88dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[32px] bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] outline-none md:rounded-[32px]">
-        <div className="mx-auto mb-3 h-1.5 w-10 rounded-full bg-muted/40 md:hidden" aria-hidden />
-        <div className="mb-4 flex items-center justify-between"><h2 className="text-xl font-semibold">{title}</h2><button aria-label="Fechar" onClick={onClose} className="grid size-9 place-items-center rounded-full bg-surface-2"><X className="size-4" /></button></div>
+      <button aria-label="Fechar" className="absolute inset-0 bg-black/65 backdrop-blur-[3px]" onClick={onClose} />
+      <div ref={ref} tabIndex={-1} className="zv-rise relative max-h-[88dvh] w-full max-w-[460px] overflow-y-auto rounded-t-[26px] border-t border-line bg-surface p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-[var(--zv-highlight)] outline-none md:rounded-[26px] md:border">
+        <div className="mx-auto mb-4 h-1 w-9 rounded-full bg-surface-3 md:hidden" aria-hidden />
+        <div className="mb-4 flex items-center justify-between"><h2 className="t-title text-[19px]">{title}</h2><button aria-label="Fechar" onClick={onClose} className="zv-press grid size-9 place-items-center rounded-[10px] bg-surface-2 text-muted hover:text-fg"><X className="size-4" strokeWidth={2} /></button></div>
         {children}
       </div>
     </div>
