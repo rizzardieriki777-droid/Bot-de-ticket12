@@ -35,9 +35,9 @@ export function TreadmillForm({ today, weightKg }: { today: string; weightKg: nu
       </div>
       {st && (
         <div className="grid grid-cols-3 gap-3 rounded-xl bg-surface-2 p-4 text-center">
-          <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Ritmo médio</p><p className="tnum text-xl font-black">{formatPace(st.paceSPerKm)}</p></div>
-          <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Velocidade</p><p className="tnum text-xl font-black">{st.avgSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km/h</p></div>
-          <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Calorias</p><p className="tnum text-xl font-black">{cal ? `~${cal.grossKcal}` : "—"}</p><EstimateBadge /></div>
+          <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Ritmo médio</p><p className="tnum text-xl font-bold">{formatPace(st.paceSPerKm)}</p></div>
+          <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Velocidade</p><p className="tnum text-xl font-bold">{st.avgSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km/h</p></div>
+          <div><p className="text-[11px] font-bold uppercase tracking-wider text-muted">Calorias</p><p className="tnum text-xl font-bold">{cal ? `~${cal.grossKcal}` : "—"}</p><EstimateBadge /></div>
         </div>
       )}
       {!weightKg && <Notice>Registre seu peso em Evolução corporal para estimar calorias.</Notice>}

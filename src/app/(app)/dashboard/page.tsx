@@ -54,7 +54,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
     <div className="space-y-6">
       <header className="zv-rise">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{new Date(`${today}T12:00:00Z`).toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" })}</p>
-        <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">Olá, {profile.display_name?.split(" ")[0] ?? "atleta"}.</h1>
+        <h1 className="mt-1 text-3xl font-bold tracking-tight sm:text-4xl">Olá, {profile.display_name?.split(" ")[0] ?? "atleta"}.</h1>
       </header>
 
       <div className="grid gap-4 lg:grid-cols-3">
@@ -83,7 +83,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
           <SectionTitle action={goals ? <EstimateBadge>{goals.source === "estimated" ? "Meta estimada" : goals.source === "professional" ? "Meta profissional" : "Meta manual"}</EstimateBadge> : undefined}>Hoje</SectionTitle>
           <div className="flex items-center gap-5">
             <ProgressRing value={eaten.kcal} max={goals?.kcal ?? 0} size={120} label="Calorias consumidas">
-              <div><div className="tnum text-2xl font-black">{Math.round(eaten.kcal)}</div><div className="text-[10px] font-bold uppercase tracking-wider text-muted">{goals ? `de ${goals.kcal} kcal` : "kcal"}</div></div>
+              <div><div className="tnum text-2xl font-bold">{Math.round(eaten.kcal)}</div><div className="text-[10px] font-bold uppercase tracking-wider text-muted">{goals ? `de ${goals.kcal} kcal` : "kcal"}</div></div>
             </ProgressRing>
             <div className="flex-1 space-y-3 text-xs">
               {([["Proteínas", eaten.protein, goals?.protein], ["Carboidratos", eaten.carbs, goals?.carbs], ["Gorduras", eaten.fat, goals?.fat]] as const).map(([n, v, g]) => (
@@ -120,7 +120,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
                 <li key={a.id}>
                   <Link href={`/move/${a.id}`} className="flex items-center justify-between py-3">
                     <div><p className="font-semibold">{typeLabel[a.type] ?? a.type}</p><p className="text-xs text-muted">{new Date(a.started_at).toLocaleDateString("pt-BR")} · {formatDuration(a.duration_s)}</p></div>
-                    <div className="text-right"><p className="tnum text-lg font-black">{formatKm(Number(a.distance_m))} <span className="text-xs font-semibold text-muted">km</span></p>{a.kcal_estimated != null && <p className="text-xs text-muted">~{a.kcal_estimated} kcal</p>}</div>
+                    <div className="text-right"><p className="tnum text-lg font-bold">{formatKm(Number(a.distance_m))} <span className="text-xs font-semibold text-muted">km</span></p>{a.kcal_estimated != null && <p className="text-xs text-muted">~{a.kcal_estimated} kcal</p>}</div>
                   </Link>
                 </li>
               ))}
@@ -143,7 +143,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
       <Card className="flex flex-wrap items-center justify-between gap-4 bg-ink text-white">
         <div className="flex items-center gap-4">
           <span className="grid size-12 place-items-center rounded-2xl bg-brand text-ink"><Sparkles className="size-6" aria-hidden /></span>
-          <div><p className="text-lg font-black">Converse com a Zennvy AI</p><p className="text-sm text-white/70">Analise rótulos, refeições e sua evolução com o contexto que você autorizar.</p></div>
+          <div><p className="text-lg font-bold">Converse com a Zennvy AI</p><p className="text-sm text-white/70">Analise rótulos, refeições e sua evolução com o contexto que você autorizar.</p></div>
         </div>
         <LinkButton href="/ai">Abrir</LinkButton>
       </Card>

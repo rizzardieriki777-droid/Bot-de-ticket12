@@ -1,14 +1,22 @@
 import clsx from "clsx";
+import { WORDMARK_PATH, WORDMARK_VIEWBOX } from "./brandPaths";
 import { ZennvyMark } from "./ZennvyMark";
 
-/** Selo com o Z sobre o gradiente aurora + wordmark opcional. */
-export function ZennvyLogo({ size = 40, wordmark = true, className }: { size?: number; wordmark?: boolean; className?: string }) {
+/** Wordmark ZENNVY (itálico extendido). Usa `currentColor`. */
+export function ZennvyWordmark({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
-    <span className={clsx("inline-flex items-center gap-3", className)}>
-      <span className="bg-brand zv-aurora grid place-items-center rounded-[30%] text-white shadow-[0_8px_24px_-8px_rgb(139_92_246/.8)]" style={{ width: size, height: size }} aria-hidden={wordmark}>
-        <ZennvyMark className="w-[58%] text-white" title="ZENNVY" />
-      </span>
-      {wordmark && <span className="font-black uppercase tracking-[0.24em] text-fg" style={{ fontSize: size * 0.42 }}>Zennvy</span>}
+    <svg viewBox={WORDMARK_VIEWBOX} role="img" aria-label="ZENNVY" className={className} style={style} fill="currentColor">
+      <path fillRule="evenodd" d={WORDMARK_PATH} />
+    </svg>
+  );
+}
+
+/** Símbolo + wordmark. `size` = altura do símbolo em px. */
+export function ZennvyLogo({ size = 36, wordmark = true, className, mono }: { size?: number; wordmark?: boolean; className?: string; mono?: string }) {
+  return (
+    <span className={clsx("inline-flex items-center gap-2.5 text-fg", className)}>
+      <ZennvyMark mono={mono} style={{ height: size, width: size * 1.5 }} title={wordmark ? "" : "ZENNVY"} aria-hidden={wordmark} />
+      {wordmark && <ZennvyWordmark className="" style={{ height: size * 0.58 }} />}
     </span>
   );
 }

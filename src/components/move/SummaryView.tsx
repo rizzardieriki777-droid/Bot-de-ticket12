@@ -4,26 +4,30 @@ import { formatDuration, formatKm, formatPace } from "@/modules/activity/geo";
 import { Stat } from "@/components/ui/Card";
 import { EstimateBadge, Notice } from "@/components/ui/Notice";
 
+/** Distância grande + cartão "Ritmo médio" + faixa Tempo | Calorias | Elevação (layout da referência). */
 export function BigMetrics({ distanceM, durationS, avgPace, kcal, elevGain, elevSource }: { distanceM: number; durationS: number; avgPace: number | null; kcal: number | null; elevGain: number | null; elevSource?: string }) {
-  const tile = (label: string, value: React.ReactNode, unit: string | undefined, color: string, hint?: React.ReactNode) => (
-    <div className="rounded-3xl p-4" style={{ background: `color-mix(in srgb, ${color} 12%, var(--zv-surface-2))` }}>
-      <div className="text-[10px] font-bold uppercase tracking-[0.18em]" style={{ color }}>{label}</div>
-      <div className="tnum mt-1.5 text-3xl font-black leading-none">{value}{unit && <span className="ml-1 text-sm font-semibold text-muted">{unit}</span>}</div>
-      {hint && <div className="mt-1.5 text-[11px] text-muted">{hint}</div>}
+  return (
+    <div>
+      <div className="flex items-start justify-between gap-3">
+        <div><p className="tnum text-[56px] font-bold leading-none">{formatKm(distanceM)}<span className="ml-1.5 text-[30px] font-semibold">km</span></p><p className="mt-1.5 text-[17px] text-muted">Distância</p></div>
+        <div className="min-w-[150px] rounded-[20px] bg-surface-2 p-4"><p className="text-[15px] text-muted">Ritmo médio</p><p className="tnum mt-1 text-[28px] font-bold leading-none text-hotc">{formatPace(avgPace)}<span className="ml-1 text-base font-semibold">min/km</span></p></div>
+      </div>
+      <div className="mt-6 grid grid-cols-3 divide-x divide-muted/30 text-center">
+        <div className="px-1"><p className="tnum text-[28px] font-bold leading-none">{formatDuration(durationS)}</p><p className="mt-1.5 text-[15px] text-muted">Tempo</p></div>
+        <div className="px-1"><p className="tnum text-[28px] font-bold leading-none">{kcal != null ? `~${kcal}` : "—"}{kcal != null && <span className="ml-1 text-base font-semibold">kcal</span>}</p><p className="mt-1.5 text-[15px] text-muted">Calorias <EstimateBadge /></p></div>
+        <div className="px-1"><p className="tnum text-[28px] font-bold leading-none">{elevGain != null ? Math.round(elevGain) : "—"}{elevGain != null && <span className="ml-1 text-base font-semibold">m</span>}</p><p className="mt-1.5 text-[15px] text-muted">Elevação{elevSource === "dem" ? " (modelo)" : ""}</p></div>
+      </div>
     </div>
   );
+}
+
+/** Três cards escuros de apoio (Vel. média, Melhor ritmo, Ganho de elev.). */
+export function MiniStats({ items }: { items: { icon: React.ComponentType<{ className?: string; "aria-hidden"?: boolean }>; label: string; value: string }[] }) {
   return (
-    <div className="space-y-3">
-      <div className="mesh rounded-[28px] border border-line p-5">
-        <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/70">Distância</div>
-        <div className="tnum mt-1 text-7xl font-black leading-none text-white drop-shadow">{formatKm(distanceM)}<span className="ml-2 text-2xl font-semibold text-white/70">km</span></div>
-      </div>
-      <div className="grid grid-cols-2 gap-3">
-        {tile("Ritmo médio", formatPace(avgPace), "min/km", "var(--c-move)")}
-        {tile("Tempo", formatDuration(durationS), undefined, "var(--c-water)")}
-        {tile("Calorias", kcal != null ? `~${kcal}` : "—", kcal != null ? "kcal" : undefined, "var(--c-food)", <EstimateBadge />)}
-        {tile("Elevação", elevGain != null ? Math.round(elevGain) : "—", elevGain != null ? "m" : undefined, "var(--c-body)", elevGain != null ? `ganho acumulado${elevSource === "dem" ? " · modelo digital" : ""}` : "sem dados confiáveis")}
-      </div>
+    <div className="grid grid-cols-3 gap-2.5">
+      {items.map(({ icon: Icon, label, value }) => (
+        <div key={label} className="rounded-[20px] bg-surface px-2 py-3.5 text-center shadow-[var(--zv-shadow)]"><Icon className="mx-auto size-7 text-muted" aria-hidden /><p className="mt-2 text-[13px] text-muted">{label}</p><p className="tnum mt-0.5 text-[17px] font-bold">{value}</p></div>
+      ))}
     </div>
   );
 }

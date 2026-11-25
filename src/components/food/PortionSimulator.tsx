@@ -56,7 +56,7 @@ export function PortionSimulator({ foodId, per100, unit, servingG, goals, consum
         {([["Calorias", current.macros.kcal, "kcal", share.kcal], ["Proteínas", current.macros.protein, "g", share.protein], ["Carboidratos", current.macros.carbs, "g", share.carbs], ["Gorduras", current.macros.fat, "g", share.fat]] as const).map(([l, v, u, s]) => (
           <div key={l} className="rounded-xl bg-surface-2 p-3">
             <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</p>
-            <p className="tnum mt-1 text-2xl font-black">{v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}<span className="ml-1 text-xs font-semibold text-muted">{u}</span></p>
+            <p className="tnum mt-1 text-2xl font-bold">{v.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}<span className="ml-1 text-xs font-semibold text-muted">{u}</span></p>
             <p className="mt-0.5 text-[11px] text-muted">{goals ? `${pct(s)} da meta diária` : "sem meta definida"}</p>
             {goals && s != null && <ProgressBar value={s} max={100} className="mt-1.5 h-1" label={`${l} da meta`} />}
           </div>

@@ -8,7 +8,7 @@ import { dateRange, shortDayLabel } from "@/lib/dates";
 import { db, localDate } from "../db";
 import { WaterQuick } from "../components/WaterQuick";
 import { useProfile } from "../lib/hooks";
-import { Chip, Photo, WaterGlass } from "../ui";
+import { Chip, WaterGlass } from "../ui";
 
 export function Water() {
   const p = useProfile(); const today = localDate(); const [range, setRange] = useState(7);
@@ -19,13 +19,11 @@ export function Water() {
   const days = series.filter((s) => s.ml != null); const avg = days.length ? Math.round(days.reduce((a, s) => a + (s.ml ?? 0), 0) / days.length) : null;
   return (
     <div className="zv-stagger space-y-4">
-      <section className="relative isolate overflow-hidden rounded-[28px] border border-line p-5 text-white shadow-[var(--zv-shadow)]">
-        <Photo name="water" tint="from-sky-500/60 to-indigo-600/60" className="absolute inset-0 -z-10" />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-[#06101f]/55 via-[#06101f]/65 to-[#06101f]/90" aria-hidden />
-        <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/70">Hidratação</p>
-        <div className="mt-3 flex items-center gap-6"><WaterGlass pct={total / goal} height={200} />
-          <div><p className="tnum text-5xl font-black leading-none"><CountUp value={total} /><span className="ml-1 text-lg font-semibold text-white/70">ml</span></p><p className="mt-2 text-sm text-white/80">Meta: {goal.toLocaleString("pt-BR")} ml</p><p className="mt-1 text-sm font-bold text-sky-300">{left > 0 ? `Faltam ${left.toLocaleString("pt-BR")} ml` : "Meta batida! 🎉"}</p></div></div>
-      </section>
+      <Card tone="lav" className="p-5">
+        <h1 className="text-[28px] font-semibold leading-tight">Hidratação</h1>
+        <div className="mt-4 flex items-center gap-6"><WaterGlass pct={total / goal} height={190} />
+          <div><p className="tnum text-5xl font-bold leading-none"><CountUp value={total} /><span className="ml-1 text-xl font-medium text-black/60">ml</span></p><p className="mt-2 text-[15px] text-black/70">Meta: {goal.toLocaleString("pt-BR")} ml</p><p className="mt-1 text-[15px] font-semibold">{left > 0 ? `Faltam ${left.toLocaleString("pt-BR")} ml` : "Meta batida! 🎉"}</p></div></div>
+      </Card>
       <Card><SectionTitle>Adicionar</SectionTitle><WaterQuick /></Card>
       <Card><SectionTitle action={<div className="flex gap-1.5">{[7, 30].map((d) => <Chip key={d} active={range === d} onClick={() => setRange(d)}>{d} dias</Chip>)}</div>}>Histórico</SectionTitle>
         <TrendChart kind="bar" unit="ml" goal={goal} accent="var(--c-water)" data={series.map((s) => ({ label: shortDayLabel(s.d), value: s.ml }))} />{avg != null && <p className="mt-2 text-xs text-muted">Média nos dias com registro: <b className="tnum text-fg">{avg.toLocaleString("pt-BR")} ml</b></p>}</Card>

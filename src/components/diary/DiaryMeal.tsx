@@ -29,7 +29,7 @@ function EntryRow({ e }: { e: FoodEntryRow }) {
       )}
       {e.food_id && e.grams != null && <span className="text-xs text-muted">g</span>}
       {e.servings != null && !e.food_id && <span className="text-xs text-muted">{Number(e.servings)} porç.</span>}
-      <span className="tnum w-16 text-right text-sm font-black">{Math.round(Number(e.kcal))}<span className="ml-0.5 text-[10px] font-semibold text-muted">kcal</span></span>
+      <span className="tnum w-16 text-right text-sm font-bold">{Math.round(Number(e.kcal))}<span className="ml-0.5 text-[10px] font-semibold text-muted">kcal</span></span>
       {planned && <button aria-label="Marcar como consumido" disabled={pending} onClick={() => start(async () => { await setEntryStatus(e.id, "consumed"); })} className="rounded-lg p-1.5 text-muted hover:bg-brand hover:text-ink"><Check className="size-4" /></button>}
       <button aria-label={`Remover ${e.name}`} disabled={pending} onClick={() => start(async () => { await removeEntry(e.id); })} className="rounded-lg p-1.5 text-muted hover:bg-surface-2 hover:text-danger"><Trash2 className="size-4" /></button>
     </li>
@@ -44,7 +44,7 @@ export function DiaryMeal({ meal }: { meal: MealView }) {
   return (
     <section className="rounded-card border border-line bg-surface p-4">
       <header className="mb-1 flex items-center justify-between gap-3">
-        <h3 className="font-black">{meal.label}</h3>
+        <h3 className="font-bold">{meal.label}</h3>
         <div className="flex items-center gap-1">
           <span className="tnum mr-2 text-sm text-muted">{Math.round(eaten)} kcal{planned > 0 && <span className="ml-1 text-xs">(+{Math.round(planned)} plan.)</span>}</span>
           {meal.entries.length > 0 && (

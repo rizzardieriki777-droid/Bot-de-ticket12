@@ -181,7 +181,7 @@ export function LiveTracker({ type, weightKg, locationConsent, records }: { type
             <Stat label="Altitude mín./máx." value={summary.elevation.minAltM != null ? `${Math.round(summary.elevation.minAltM)}–${Math.round(summary.elevation.maxAltM!)}` : "—"} unit={summary.elevation.minAltM != null ? "m" : undefined} />
             <Stat label="Perda de elevação" value={summary.elevation.lossM != null ? Math.round(summary.elevation.lossM) : "—"} unit={summary.elevation.lossM != null ? "m" : undefined} />
           </div>
-          {(newDistance || newPace) && <div className="mt-4 flex flex-wrap gap-2">{newDistance && <span className="rounded-full bg-brand px-3 py-1 text-xs font-black text-ink">🏆 Nova maior distância</span>}{newPace && <span className="rounded-full bg-brand px-3 py-1 text-xs font-black text-ink">🏆 Novo melhor ritmo médio</span>}</div>}
+          {(newDistance || newPace) && <div className="mt-4 flex flex-wrap gap-2">{newDistance && <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold text-ink">🏆 Nova maior distância</span>}{newPace && <span className="rounded-full bg-brand px-3 py-1 text-xs font-bold text-ink">🏆 Novo melhor ritmo médio</span>}</div>}
         </Card>
         <RouteMap points={mapPoints} height={300} showStartEnd />
         <Card><SectionTitle>Parciais por quilômetro</SectionTitle><SplitsTable splits={summary.splits} /></Card>

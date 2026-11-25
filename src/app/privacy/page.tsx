@@ -8,7 +8,7 @@ export default function Privacy() {
   return (
     <main className="mx-auto max-w-2xl space-y-5 px-5 py-12 text-[15px] leading-relaxed">
       <Link href="/" className="text-sm text-muted underline">← Voltar</Link>
-      <h1 className="text-3xl font-black">Política de Privacidade</h1>
+      <h1 className="text-3xl font-bold">Política de Privacidade</h1>
       <p className="text-sm text-muted">Versão {POLICY_VERSION}. Modelo de trabalho: revise com assessoria jurídica antes do lançamento comercial.</p>
       <h2 className="text-lg font-bold">Dados que tratamos</h2>
       <p>Cadastro (nome, e-mail), perfil corporal (idade, sexo, altura, peso, medidas), alimentação, hidratação, atividades (incluindo trajeto de GPS, se você salvar), fotos de progresso e informações sobre medicamentos que você optar por informar. Dados de saúde são dados pessoais sensíveis (LGPD, art. 11) e só são tratados com o seu consentimento.</p>

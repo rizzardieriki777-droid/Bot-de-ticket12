@@ -35,7 +35,7 @@ export default async function WaterPage({ searchParams }: { searchParams: Promis
         <Card className="lg:col-span-2">
           <div className="flex items-center gap-6">
             <ProgressRing value={total} max={goal} size={140} label="Progresso da meta de água">
-              <div><div className="tnum text-3xl font-black">{Math.round((total / goal) * 100)}%</div></div>
+              <div><div className="tnum text-3xl font-bold">{Math.round((total / goal) * 100)}%</div></div>
             </ProgressRing>
             <Stat label="Hoje" value={total.toLocaleString("pt-BR")} unit="ml" hint={`Meta: ${goal.toLocaleString("pt-BR")} ml`} />
           </div>

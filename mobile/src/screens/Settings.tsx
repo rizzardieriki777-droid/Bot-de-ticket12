@@ -53,7 +53,7 @@ function Form({ p }: { p: LocalProfile }) {
   async function download() { const blob = new Blob([await exportAll()], { type: "application/json" }); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `zennvy-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); URL.revokeObjectURL(a.href); }
 
   return (
-    <div className="space-y-4"><PageHeader title="Configurações" subtitle="Tudo é salvo somente neste aparelho." />
+    <div className="space-y-4"><PageHeader title="Perfil" subtitle="Dados, metas, privacidade e aparência — tudo salvo só neste aparelho." />
       {msg && <Notice kind={msg.ok ? "ok" : "error"}>{msg.text}</Notice>}
       <Card className="space-y-3"><SectionTitle>Aparência</SectionTitle>
         <Field label="Tema" htmlFor="theme"><Select id="theme" defaultValue={localStorage.getItem("zv.theme") ?? "dark"} onChange={(e) => { localStorage.setItem("zv.theme", e.target.value); if (e.target.value === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", e.target.value); }}><option value="dark">Escuro</option><option value="light">Claro</option><option value="system">Seguir o sistema</option></Select></Field></Card>

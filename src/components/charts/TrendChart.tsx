@@ -19,7 +19,7 @@ export function TrendChart({ data, kind = "line", unit, goal, height = 180, deci
   const tip = (
     <Tooltip
       cursor={{ fill: "var(--zv-surface-2)" }}
-      contentStyle={{ background: "var(--zv-surface)", border: "1px solid var(--zv-border)", borderRadius: 12, fontSize: 12 }}
+      contentStyle={{ background: "var(--zv-surface-2)", border: "none", borderRadius: 14, fontSize: 12, color: "var(--zv-text)" }}
       labelStyle={{ color: "var(--zv-muted)" }}
       formatter={(v) => [`${fmt(v)} ${unit}`, ""]}
       separator=""

@@ -26,7 +26,7 @@ export default async function ActivityPage({ params }: { params: Promise<{ id: s
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <Link href="/move" className="text-sm text-muted underline">← Zennvy Move</Link>
-      <header><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{TYPE_LABEL[a.type]}</p><h1 className="text-2xl font-black">{new Date(a.started_at).toLocaleString("pt-BR", { dateStyle: "full", timeStyle: "short" })}</h1></header>
+      <header><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{TYPE_LABEL[a.type]}</p><h1 className="text-2xl font-bold">{new Date(a.started_at).toLocaleString("pt-BR", { dateStyle: "full", timeStyle: "short" })}</h1></header>
       <Card>
         <BigMetrics distanceM={Number(a.distance_m)} durationS={a.duration_s} avgPace={a.avg_pace_s_per_km != null ? Number(a.avg_pace_s_per_km) : null} kcal={a.kcal_estimated} elevGain={a.elevation_gain_m != null ? Number(a.elevation_gain_m) : null} elevSource={a.elevation_source ?? undefined} />
         <div className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">

@@ -2,8 +2,9 @@ import { useLiveQuery } from "dexie-react-hooks";
 import { Camera, Send, Sparkles, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { RobotMascot, Segmented } from "../ui";
 import { Button } from "@/components/ui/Button";
-import { Card, PageHeader, SectionTitle } from "@/components/ui/Card";
+import { Card, SectionTitle } from "@/components/ui/Card";
 import { Input, Select } from "@/components/ui/Form";
 import { EstimateBadge, Notice } from "@/components/ui/Notice";
 import { validateFood } from "@/modules/foods/quality";
@@ -34,13 +35,13 @@ export function Ai() {
   if (!profile) return null;
   return (
     <div className="space-y-4">
-      <header className="flex items-center gap-4"><div className="relative grid size-16 shrink-0 place-items-center"><span className="bg-brand zv-aurora zv-float absolute inset-0 rounded-full blur-md opacity-70" aria-hidden /><span className="bg-brand zv-aurora relative grid size-14 place-items-center rounded-full"><Sparkles className="size-7" aria-hidden /></span></div><div><p className="text-xs font-bold uppercase tracking-[0.2em] text-muted">Zennvy AI</p><h1 className="text-2xl font-black leading-tight tracking-tight">Seu assistente<br />de performance</h1></div></header>
-      <div className="glass inline-flex rounded-full p-1 text-sm font-bold">{([["chat", "Conversa"], ["label", "Rótulo"], ["meal", "Refeição"]] as const).map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`rounded-full px-4 py-1.5 transition ${tab === k ? "bg-brand shadow-[0_6px_16px_-6px_rgb(139_92_246/.9)]" : "text-muted"}`}>{l}</button>)}</div>
+      <header className="card-pink relative overflow-hidden rounded-[24px] p-5"><h1 className="text-[28px] font-semibold leading-tight">Zennvy AI</h1><p className="mt-1 max-w-[60%] text-[15px] text-black/70">Sua assistente inteligente para rótulos, refeições e evolução.</p><RobotMascot className="absolute -bottom-1 right-3 h-[104px]" /></header>
+      <Segmented value={tab} onChange={setTab} options={[{ value: "chat", label: "Conversa" }, { value: "label", label: "Rótulo" }, { value: "meal", label: "Refeição" }]} />
       {!profile.consentAi && <Notice kind="warn">A IA está sem acesso ao seu perfil. Ative em <Link to="/settings" className="underline">Configurações</Link> para respostas personalizadas.</Notice>}
       {tab === "chat" && (<>
         <Card className="space-y-3">
           {msgs.length === 0 && <div className="space-y-2"><div className="flex items-center gap-2 text-sm text-muted"><Sparkles className="size-4" aria-hidden />Pergunte sobre sua alimentação, treinos e evolução.</div><div className="flex flex-wrap gap-2">{QUICK.map((q) => <button key={q} onClick={() => send(q)} className="card-lift rounded-full border border-line bg-surface px-3.5 py-2 text-left text-xs font-semibold">{q}</button>)}</div></div>}
-          {msgs.map((m) => <div key={m.id} className={`zv-rise max-w-[92%] whitespace-pre-wrap px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "bg-brand ml-auto rounded-[22px] rounded-br-md" : "rounded-[22px] rounded-bl-md bg-surface-2"}`}>{m.content}</div>)}
+          {msgs.map((m) => <div key={m.id} className={`zv-rise max-w-[92%] whitespace-pre-wrap px-4 py-3 text-sm leading-relaxed ${m.role === "user" ? "bg-brand ml-auto rounded-[22px] rounded-br-md text-ink" : "rounded-[22px] rounded-bl-md bg-surface-2"}`}>{m.content}</div>)}
           {busy && <div className="flex w-20 items-center justify-center gap-1.5 rounded-[22px] rounded-bl-md bg-surface-2 px-4 py-4" aria-label="Pensando">{[0, 1, 2].map((i) => <span key={i} className="zv-dot size-2 rounded-full bg-ai" style={{ animationDelay: `${i * 0.18}s` }} />)}</div>}
           <div ref={end} />
         </Card>

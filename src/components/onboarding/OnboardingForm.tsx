@@ -58,7 +58,7 @@ export function OnboardingForm({ defaultName }: { defaultName: string }) {
       </ol>
 
       <section data-step="0" className={clsx("space-y-4", hide(0))}>
-        <h2 className="text-2xl font-black">Vamos nos conhecer</h2>
+        <h2 className="text-2xl font-bold">Vamos nos conhecer</h2>
         <Field label="Nome" htmlFor="name"><Input id="name" name="name" defaultValue={defaultName} required maxLength={80} /></Field>
         <div className="grid grid-cols-2 gap-3">
           <Field label="Data de nascimento" htmlFor="birth_date" hint="A idade é calculada automaticamente.">
@@ -74,7 +74,7 @@ export function OnboardingForm({ defaultName }: { defaultName: string }) {
       </section>
 
       <section data-step="1" className={clsx("space-y-4", hide(1))}>
-        <h2 className="text-2xl font-black">Peso e objetivo</h2>
+        <h2 className="text-2xl font-bold">Peso e objetivo</h2>
         <div className="grid grid-cols-3 gap-3">
           <Field label="Peso atual (kg)" htmlFor="weight_kg"><Input id="weight_kg" name="weight_kg" inputMode="decimal" required /></Field>
           <Field label="Peso inicial (kg)" htmlFor="start_weight_kg" hint="Vazio = atual"><Input id="start_weight_kg" name="start_weight_kg" inputMode="decimal" /></Field>
@@ -94,7 +94,7 @@ export function OnboardingForm({ defaultName }: { defaultName: string }) {
       </section>
 
       <section data-step="2" className={clsx("space-y-4", hide(2))}>
-        <h2 className="text-2xl font-black">Medidas corporais</h2>
+        <h2 className="text-2xl font-bold">Medidas corporais</h2>
         <p className="text-sm text-muted">Opcional, mas permite acompanhar mudanças que a balança não mostra. Em centímetros.</p>
         <div className="grid grid-cols-2 gap-3">
           {MEASURE_FIELDS.map((f) => (
@@ -104,7 +104,7 @@ export function OnboardingForm({ defaultName }: { defaultName: string }) {
       </section>
 
       <section data-step="3" className={clsx("space-y-4", hide(3))}>
-        <h2 className="text-2xl font-black">Saúde e rotina</h2>
+        <h2 className="text-2xl font-bold">Saúde e rotina</h2>
         <Notice>Estas informações só ajudam a contextualizar. O ZENNVY nunca prescreve medicamentos, doses ou dietas.</Notice>
         <Field label="Utiliza tirzepatida (Mounjaro)?" htmlFor="uses_tirzepatide">
           <Select id="uses_tirzepatide" name="uses_tirzepatide" defaultValue="no" onChange={(e) => setTirz(e.target.value === "yes")}>
@@ -125,7 +125,7 @@ export function OnboardingForm({ defaultName }: { defaultName: string }) {
       </section>
 
       <section data-step="4" className={clsx("space-y-3", hide(4))}>
-        <h2 className="text-2xl font-black">Privacidade e consentimentos</h2>
+        <h2 className="text-2xl font-bold">Privacidade e consentimentos</h2>
         <p className="text-sm text-muted">Você controla cada permissão e pode alterá-las depois em Configurações.</p>
         {CONSENT_DEFS.map((c) => (
           <Checkbox key={c.kind} name={`consent_${c.kind}`} defaultChecked={c.required ? undefined : false} label={<>{c.label}{c.required && <span className="ml-1 text-danger">*</span>}</>} description={c.description} />

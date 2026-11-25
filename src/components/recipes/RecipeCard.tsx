@@ -12,7 +12,7 @@ export function RecipeCard({ r, favorite }: { r: Recipe; favorite?: boolean }) {
           ? <img src={r.image_url} alt={r.title} loading="lazy" className="size-full object-cover transition group-hover:scale-[1.03]" />
           : <ZennvyMark className="w-14 text-muted/30" title="" aria-hidden />}
         <span className="absolute left-3 top-3 rounded-full bg-ink/80 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">{CATEGORY_LABEL[r.category]}</span>
-        {favorite && <span className="absolute right-3 top-3 rounded-full bg-brand px-2 py-1 text-[10px] font-black text-ink">★</span>}
+        {favorite && <span className="absolute right-3 top-3 rounded-full bg-brand px-2 py-1 text-[10px] font-bold text-ink">★</span>}
       </div>
       <div className="space-y-2 p-4">
         <h3 className="line-clamp-2 font-bold leading-snug">{r.title}</h3>

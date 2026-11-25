@@ -84,7 +84,7 @@ export default async function BodyPage({ searchParams }: { searchParams: Promise
               </table>
               <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
                 {([["Últimos 30 dias", w30], ["Últimos 90 dias", w90]] as const).map(([t, c]) => (
-                  <div key={t} className="rounded-xl bg-surface-2 p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t}</p><p className="tnum mt-1 text-xl font-black">{c.delta != null ? `${signed(c.delta)} kg` : "—"}</p>{c.pastOn && <p className="text-xs text-muted">vs. {new Date(`${c.pastOn}T12:00:00Z`).toLocaleDateString("pt-BR")}</p>}</div>
+                  <div key={t} className="rounded-xl bg-surface-2 p-3"><p className="text-[11px] font-bold uppercase tracking-wider text-muted">{t}</p><p className="tnum mt-1 text-xl font-bold">{c.delta != null ? `${signed(c.delta)} kg` : "—"}</p>{c.pastOn && <p className="text-xs text-muted">vs. {new Date(`${c.pastOn}T12:00:00Z`).toLocaleDateString("pt-BR")}</p>}</div>
                 ))}
               </div>
             </>

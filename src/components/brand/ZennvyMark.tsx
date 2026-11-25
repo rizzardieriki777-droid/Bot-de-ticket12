@@ -1,15 +1,16 @@
-import type { SVGProps } from "react";
+import { useId, type SVGProps } from "react";
+import { LAV_PATH, LIME_PATH, MARK_VIEWBOX } from "./brandPaths";
 
-/**
- * Símbolo Z do ZENNVY (vetorizado a partir da referência visual do projeto:
- * public/brand/zennvy-reference.png). Duas lâminas: barra superior com lâmina
- * curva e barra inferior em arco.
- */
-export function ZennvyMark({ title = "ZENNVY", ...props }: SVGProps<SVGSVGElement> & { title?: string }) {
+/** Símbolo Z bicolor do ZENNVY: lâmina superior lima, inferior lavanda (gradiente). */
+export function ZennvyMark({ title = "ZENNVY", mono, ...props }: SVGProps<SVGSVGElement> & { title?: string; mono?: string }) {
+  const id = useId();
   return (
-    <svg viewBox="262 376 730 500" role="img" aria-label={title} fill="currentColor" {...props}>
-      <path d="M310 501 L385 410 Q405 386 432 385 L936 385 Q960 388 962 405 Q962 416 954 424 L862 536 Q856 544 850 545 C640 572 450 650 310 776 C420 640 600 550 765 501 Z" />
-      <path d="M812 580 C720 665 650 715 586 759 L983 747 L902 846 Q882 868 855 868 L271 868 C390 745 540 640 812 580 Z" />
+    <svg viewBox={MARK_VIEWBOX} role="img" aria-label={title} {...props}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="0.35"><stop offset="0" stopColor="#e9d4ff" /><stop offset="1" stopColor="#bd8dfb" /></linearGradient>
+      </defs>
+      <path fillRule="evenodd" d={LIME_PATH} fill={mono ?? "#e7fb70"} />
+      <path fillRule="evenodd" d={LAV_PATH} fill={mono ?? `url(#${id})`} />
     </svg>
   );
 }

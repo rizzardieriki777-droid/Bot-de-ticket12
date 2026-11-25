@@ -30,10 +30,10 @@ export function RecipeView({ recipe, favorite: fav0, today, extra }: { recipe: R
       <div className="space-y-4 lg:col-span-2">
         <Card>
           <div className="mb-3 flex items-center justify-between"><SectionTitle>Por porção</SectionTitle><EstimateBadge>Calculado a partir do catálogo</EstimateBadge></div>
-          <p className="tnum text-5xl font-black">{p.kcal}<span className="ml-1 text-lg font-semibold text-muted">kcal</span></p>
+          <p className="tnum text-5xl font-bold">{p.kcal}<span className="ml-1 text-lg font-semibold text-muted">kcal</span></p>
           <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
             {([["Proteínas", p.protein], ["Carboidratos", p.carbs], ["Gorduras", p.fat], ["Fibras", p.fiber]] as const).map(([l, v]) => (
-              <div key={l} className="rounded-xl bg-surface-2 p-3"><dt className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</dt><dd className="tnum mt-1 text-xl font-black">{n1(v)} <span className="text-xs text-muted">g</span></dd></div>
+              <div key={l} className="rounded-xl bg-surface-2 p-3"><dt className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</dt><dd className="tnum mt-1 text-xl font-bold">{n1(v)} <span className="text-xs text-muted">g</span></dd></div>
             ))}
           </dl>
           <p className="mt-3 text-xs text-muted">Receita rende {recipe.servings} porç{recipe.servings > 1 ? "ões" : "ão"}. Total da receita: {Math.round(p.kcal * recipe.servings)} kcal.</p>
@@ -78,7 +78,7 @@ export function RecipeView({ recipe, favorite: fav0, today, extra }: { recipe: R
         <Card>
           <SectionTitle>Modo de preparo</SectionTitle>
           <ol className="space-y-3">
-            {recipe.steps.map((s, i) => (<li key={i} className="flex gap-3 text-sm leading-relaxed"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-black text-ink">{i + 1}</span><span>{s}</span></li>))}
+            {recipe.steps.map((s, i) => (<li key={i} className="flex gap-3 text-sm leading-relaxed"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold text-ink">{i + 1}</span><span>{s}</span></li>))}
           </ol>
         </Card>
         <p className="text-xs text-muted">Fonte da receita: {recipe.source_url ? <a className="underline" href={recipe.source_url} target="_blank" rel="noopener noreferrer">{recipe.source_name}</a> : recipe.source_name}{recipe.license ? ` · ${recipe.license}` : ""}. Líquidos calculados com densidade ≈ 1 g/ml.</p>

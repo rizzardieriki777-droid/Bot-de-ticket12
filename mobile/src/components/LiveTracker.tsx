@@ -1,10 +1,12 @@
 "use client";
 
-import { Pause, Play, Square, TriangleAlert } from "lucide-react";
+import { ChevronDown, ChevronLeft, EllipsisVertical, Footprints, Gauge, Layers, Medal, Mountain, Navigation, Pause, PersonStanding, Play, Square, TriangleAlert, History, Trash2, MapPin } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { RouteMap } from "./LazyMap";
-import { BigMetrics, CalorieNote, SplitsTable } from "@/components/move/SummaryView";
+import { BigMetrics, CalorieNote, MiniStats, SplitsTable } from "@/components/move/SummaryView";
+import { Sheet } from "./Sheet";
+import { RoundBtn } from "../ui";
 import { saveGpsActivity } from "../lib/activity";
 import { fetchDemElevations } from "@/modules/activity/dem";
 import { estimateCalories } from "@/modules/activity/calories";
@@ -13,19 +15,19 @@ import { summarize, type ActivitySummary } from "@/modules/activity/summary";
 import { ActivityTracker, type SerializedTracker } from "@/modules/activity/tracker";
 import type { GpsQuality, LiveSnapshot } from "@/modules/activity/types";
 import { Button } from "@/components/ui/Button";
-import { Card, SectionTitle, Stat } from "@/components/ui/Card";
+import { Card, SectionTitle } from "@/components/ui/Card";
 import { Notice } from "@/components/ui/Notice";
 
 const DRAFT_KEY = "zv.activity.draft.v1";
 type Phase = "idle" | "locating" | "running" | "paused" | "summary" | "saving";
 export interface Records { longestM: number | null; bestAvgPace: number | null }
 
-const QUALITY: Record<GpsQuality, { label: string; cls: string }> = {
-  searching: { label: "Buscando GPS…", cls: "bg-surface-2 text-muted" },
-  good: { label: "GPS bom", cls: "bg-ok/15 text-ok" },
-  fair: { label: "GPS razoável", cls: "bg-warn/15 text-warn" },
-  poor: { label: "GPS fraco", cls: "bg-danger/15 text-danger" },
-  lost: { label: "Sinal perdido", cls: "bg-danger/15 text-danger" },
+const QUALITY: Record<GpsQuality, { label: string; dot: string }> = {
+  searching: { label: "Buscando GPS…", dot: "bg-muted" },
+  good: { label: "GPS ativo", dot: "bg-ok" },
+  fair: { label: "GPS razoável", dot: "bg-warn" },
+  poor: { label: "GPS fraco", dot: "bg-danger" },
+  lost: { label: "Sinal perdido", dot: "bg-danger" },
 };
 
 export function LiveTracker({ type, weightKg, records }: { type: "run" | "walk"; weightKg: number | null; records: Records }) {
@@ -38,6 +40,10 @@ export function LiveTracker({ type, weightKg, records }: { type: "run" | "walk";
   const [draft, setDraft] = useState<{ km: number; at: number } | null>(null);
   const [demNote, setDemNote] = useState<string | null>(null);
   const [mapPoints, setMapPoints] = useState<{ lat: number; lng: number }[]>([]);
+  const [follow, setFollow] = useState(true);
+  const [modeMenu, setModeMenu] = useState(false);
+  const [opts, setOpts] = useState(false);
+  const [mapLight, setMapLight] = useState(() => { try { return localStorage.getItem("zv.maplight") === "1"; } catch { return false; } });
 
   const tracker = useRef(new ActivityTracker({ type }));
   const watchId = useRef<number | null>(null);
@@ -160,33 +166,61 @@ export function LiveTracker({ type, weightKg, records }: { type: "run" | "walk";
   function discard() { if (window.confirm("Descartar esta atividade? Ela não será salva.")) { localStorage.removeItem(DRAFT_KEY); tracker.current = new ActivityTracker({ type }); setSnap(null); setSummary(null); setPhaseBoth("idle"); } }
 
   const liveKcal = snap && weightKg ? estimateCalories({ type, weightKg, distanceM: snap.distanceM, durationS: snap.movingMs / 1000, elevationGainM: snap.elevation.gainM })?.grossKcal ?? null : null;
+  const running = phase === "running" || phase === "paused";
+  const q = QUALITY[snap?.quality ?? "searching"];
+  const status = phase === "idle" ? { dot: "bg-muted", text: "Pronto para iniciar" } : phase === "locating" ? { dot: "bg-warn", text: "Obtendo sinal de GPS…" } : phase === "summary" || phase === "saving" ? { dot: "bg-muted", text: "Atividade finalizada" } : phase === "paused" ? { dot: "bg-warn", text: "Pausada" } : { dot: q.dot, text: q.label };
+  const ModeIcon = type === "run" ? PersonStanding : Footprints;
+  const MODES = [{ to: "/move/run", label: "Corrida", icon: PersonStanding }, { to: "/move/walk", label: "Caminhada", icon: Footprints }, { to: "/move/treadmill", label: "Esteira", icon: Gauge }];
+  const toggleMap = () => setMapLight((v) => { const n = !v; try { localStorage.setItem("zv.maplight", n ? "1" : "0"); } catch { /* ignore */ } return n; });
+  const leave = () => { if (running && !window.confirm("A atividade em andamento será perdida se você sair. Sair mesmo?")) return; navigate("/move"); };
+
+  const header = (
+    <header className="relative flex items-start justify-between">
+      <RoundBtn label="Voltar" onClick={leave} className="bg-transparent"><ChevronLeft className="size-7" aria-hidden /></RoundBtn>
+      <div className="relative text-center">
+        <button aria-haspopup="menu" aria-expanded={modeMenu} disabled={running} onClick={() => setModeMenu((v) => !v)} className="inline-flex items-center gap-2 text-[26px] font-semibold disabled:opacity-100"><ModeIcon className="size-7 text-hotc" strokeWidth={2.4} aria-hidden />{label}{!running && <ChevronDown className="size-5" aria-hidden />}</button>
+        <p className="mt-0.5 flex items-center justify-center gap-1.5 text-[13px] text-muted" aria-live="polite"><span className={`size-2 rounded-full ${status.dot}`} aria-hidden />{status.text}{running && snap?.lastAccuracyM != null && ` · ±${Math.round(snap.lastAccuracyM)} m`}</p>
+        {modeMenu && !running && (<ul role="menu" className="zv-rise absolute left-1/2 top-full z-[1100] mt-2 w-48 -translate-x-1/2 rounded-2xl bg-surface-2 p-1.5 text-left shadow-xl">{MODES.map(({ to, label: l, icon: I }) => (<li key={to} role="none"><button role="menuitem" onClick={() => { setModeMenu(false); navigate(to); }} className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[15px] font-medium hover:bg-surface"><I className="size-5 text-hotc" aria-hidden />{l}</button></li>))}</ul>)}
+      </div>
+      <RoundBtn label="Mais opções" onClick={() => setOpts(true)} className="bg-transparent"><EllipsisVertical className="size-6" aria-hidden /></RoundBtn>
+    </header>
+  );
+  const optionsSheet = (
+    <Sheet open={opts} onClose={() => setOpts(false)} title="Opções">
+      <ul className="space-y-2 text-[15px] font-medium">
+        <li><button onClick={() => { setOpts(false); toggleMap(); }} className="flex w-full items-center gap-3 rounded-2xl bg-surface-2 px-4 py-3.5"><Layers className="size-5" aria-hidden />Mapa {mapLight ? "escuro" : "claro"}</button></li>
+        <li><button onClick={() => { setOpts(false); navigate("/move"); }} className="flex w-full items-center gap-3 rounded-2xl bg-surface-2 px-4 py-3.5 disabled:opacity-40" disabled={running}><History className="size-5" aria-hidden />Histórico de atividades</button></li>
+        {(running || phase === "summary") && <li><button onClick={() => { setOpts(false); discard(); }} className="flex w-full items-center gap-3 rounded-2xl bg-danger/15 px-4 py-3.5 text-danger"><Trash2 className="size-5" aria-hidden />Descartar atividade</button></li>}
+      </ul>
+    </Sheet>
+  );
+  const bestPace = snap?.splits.filter((s) => !s.partial).length ? Math.min(...snap.splits.filter((s) => !s.partial).map((s) => s.paceSPerKm)) : null;
+  const mapBlock = (pts: { lat: number; lng: number }[], opts2: { follow?: boolean; startEnd?: boolean } = {}) => (
+    <div className="relative">
+      <RouteMap points={pts} follow={opts2.follow} showStartEnd={opts2.startEnd} height={300} light={mapLight} />
+      <div className="absolute right-3 top-3 z-[1000] flex flex-col gap-3">
+        <button aria-label={`Alternar mapa ${mapLight ? "escuro" : "claro"}`} onClick={toggleMap} className="grid size-[52px] place-items-center rounded-full bg-[#1a1a1a]/90 text-white shadow-lg transition active:scale-90"><Layers className="size-6" aria-hidden /></button>
+        <button aria-label="Centralizar na minha posição" onClick={() => setFollow(true)} className="grid size-[52px] place-items-center rounded-full bg-[#1a1a1a]/90 text-white shadow-lg transition active:scale-90"><Navigation className="size-6" aria-hidden /></button>
+      </div>
+    </div>
+  );
 
   // ───────── resumo pós-atividade ─────────
   if ((phase === "summary" || phase === "saving") && summary) {
     const newDistance = records.longestM != null && summary.distanceM > records.longestM;
     const newPace = summary.distanceM >= 1000 && summary.avgPaceSPerKm != null && (records.bestAvgPace == null || summary.avgPaceSPerKm < records.bestAvgPace);
     return (
-      <div className="space-y-4">
-        <Card>
-          <SectionTitle>Resumo · {label}</SectionTitle>
-          <BigMetrics distanceM={summary.distanceM} durationS={summary.durationS} avgPace={summary.avgPaceSPerKm} kcal={summary.calories?.grossKcal ?? null} elevGain={summary.elevation.gainM} elevSource={summary.elevation.source} />
-          <div className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-5 sm:grid-cols-4">
-            <Stat label="Melhor ritmo (km)" value={formatPace(summary.bestPaceSPerKm)} unit="min/km" />
-            <Stat label="Velocidade média" value={summary.avgSpeedKmh != null ? summary.avgSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "—"} unit="km/h" />
-            <Stat label="Altitude mín./máx." value={summary.elevation.minAltM != null ? `${Math.round(summary.elevation.minAltM)}–${Math.round(summary.elevation.maxAltM!)}` : "—"} unit={summary.elevation.minAltM != null ? "m" : undefined} />
-            <Stat label="Perda de elevação" value={summary.elevation.lossM != null ? Math.round(summary.elevation.lossM) : "—"} unit={summary.elevation.lossM != null ? "m" : undefined} />
-          </div>
-          {(newDistance || newPace) && <div className="mt-4 flex flex-wrap gap-2">{newDistance && <span className="rounded-full bg-brand px-3 py-1 text-xs font-black text-ink">🏆 Nova maior distância</span>}{newPace && <span className="rounded-full bg-brand px-3 py-1 text-xs font-black text-ink">🏆 Novo melhor ritmo médio</span>}</div>}
-        </Card>
-        <RouteMap points={mapPoints} height={300} showStartEnd />
+      <div className="space-y-5">
+        {header}{optionsSheet}
+        <BigMetrics distanceM={summary.distanceM} durationS={summary.durationS} avgPace={summary.avgPaceSPerKm} kcal={summary.calories?.grossKcal ?? null} elevGain={summary.elevation.gainM} elevSource={summary.elevation.source} />
+        {(newDistance || newPace) && <div className="flex flex-wrap gap-2">{newDistance && <span className="rounded-full bg-lime px-3 py-1.5 text-xs font-semibold text-ink">🏆 Nova maior distância</span>}{newPace && <span className="rounded-full bg-lav px-3 py-1.5 text-xs font-semibold text-ink">🏆 Novo melhor ritmo médio</span>}</div>}
+        {mapBlock(mapPoints, { startEnd: true })}
+        <MiniStats items={[{ icon: Gauge, label: "Vel. média", value: summary.avgSpeedKmh != null ? `${summary.avgSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km/h` : "—" }, { icon: Medal, label: "Melhor ritmo", value: summary.bestPaceSPerKm != null ? `${formatPace(summary.bestPaceSPerKm)} min/km` : "—" }, { icon: Mountain, label: "Ganho de elev.", value: summary.elevation.gainM != null ? `+${Math.round(summary.elevation.gainM)} m` : "—" }]} />
         <Card><SectionTitle>Parciais por quilômetro</SectionTitle><SplitsTable splits={summary.splits} /></Card>
         <CalorieNote summary={summary} />
         {demNote && <Notice>{demNote}</Notice>}
         {error && <Notice kind="error">{error}</Notice>}
-        <div className="flex flex-wrap gap-3">
-          <Button size="lg" disabled={phase === "saving"} onClick={save}>{phase === "saving" ? "Salvando…" : "Salvar atividade"}</Button>
-          <Button size="lg" variant="ghost" disabled={phase === "saving"} onClick={discard}>Descartar</Button>
-        </div>
+        <div className="flex flex-wrap gap-3"><Button size="lg" className="flex-1" disabled={phase === "saving"} onClick={save}>{phase === "saving" ? "Salvando…" : "Salvar atividade"}</Button><Button size="lg" variant="secondary" disabled={phase === "saving"} onClick={discard}>Descartar</Button></div>
       </div>
     );
   }
@@ -194,55 +228,32 @@ export function LiveTracker({ type, weightKg, records }: { type: "run" | "walk";
   // ───────── antes de iniciar ─────────
   if (phase === "idle" || phase === "locating") {
     return (
-      <div className="space-y-4">
-        <Card>
-          <SectionTitle>{label}</SectionTitle>
-          <div className="grid grid-cols-2 gap-6 sm:grid-cols-3">
-            <div className="col-span-2 sm:col-span-3"><Stat big label="Distância" value="0,00" unit="km" /></div>
-            <Stat label="Tempo" value="00:00" /><Stat label="Ritmo" value="Aguardando início" />
-          </div>
-        </Card>
-        {draft && (
-          <Notice kind="warn" title="Atividade não finalizada encontrada">
-            Havia uma {label.toLowerCase()} com {formatKm(draft.km)} km em andamento. Deseja recuperá-la?
-            <span className="mt-2 flex gap-2"><Button size="sm" onClick={resumeDraft}>Recuperar</Button><Button size="sm" variant="ghost" onClick={discardDraft}>Descartar</Button></span>
-          </Notice>
-        )}
-        <Button size="lg" className="w-full" onClick={start} disabled={phase === "locating"}>{phase === "locating" ? "Obtendo sinal de GPS…" : "Iniciar atividade"}</Button>
+      <div className="space-y-5">
+        {header}{optionsSheet}
+        <BigMetrics distanceM={0} durationS={0} avgPace={null} kcal={null} elevGain={null} />
+        <div className="grid min-h-[220px] place-items-center rounded-[24px] bg-surface px-6 text-center"><div><MapPin className="mx-auto size-9 text-muted" aria-hidden /><p className="mt-2 font-semibold">O percurso aparece aqui</p><p className="mt-1 text-sm text-muted">Ao iniciar, o mapa desenha seu trajeto em tempo real.</p></div></div>
+        {draft && (<Notice kind="warn" title="Atividade não finalizada encontrada">Havia uma {label.toLowerCase()} com {formatKm(draft.km)} km em andamento. Deseja recuperá-la?<span className="mt-2 flex gap-2"><Button size="sm" onClick={resumeDraft}>Recuperar</Button><Button size="sm" variant="ghost" onClick={discardDraft}>Descartar</Button></span></Notice>)}
+        <Button size="lg" className="w-full" onClick={start} disabled={phase === "locating"}><Play className="size-5" aria-hidden />{phase === "locating" ? "Obtendo sinal de GPS…" : "Iniciar atividade"}</Button>
         {error && <Notice kind="error">{error}</Notice>}
         {!weightKg && <Notice>Sem peso registrado, as calorias não serão estimadas. <Link to="/body" className="underline">Registrar peso</Link></Notice>}
-        <Notice>Navegadores podem pausar o GPS quando a tela é bloqueada ou o app vai para segundo plano. Mantenha a tela ligada (o ZENNVY solicita isso ao dispositivo) e o app aberto durante o treino. Nesta versão o GPS não continua com a tela bloqueada.</Notice>
+        <Notice>Navegadores podem pausar o GPS quando a tela é bloqueada. Mantenha a tela ligada (o ZENNVY solicita isso ao dispositivo) e o app aberto durante o treino. Nesta versão o GPS não continua com a tela bloqueada.</Notice>
       </div>
     );
   }
 
   // ───────── ao vivo ─────────
-  const q = QUALITY[snap?.quality ?? "searching"];
   const weak = snap && (snap.quality === "poor" || snap.quality === "lost");
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted">{label}{phase === "paused" && " · pausada"}</span>
-        <span className={`rounded-full px-3 py-1 text-xs font-bold ${q.cls}`} aria-live="polite">{q.label}{snap?.lastAccuracyM != null && ` · ±${Math.round(snap.lastAccuracyM)} m`}</span>
-      </div>
-      {weak && phase === "running" && <Notice kind="warn" title="GPS fraco"><span className="flex items-center gap-2"><TriangleAlert className="size-4" aria-hidden />A distância pode ficar imprecisa. Procure um local aberto, longe de prédios altos.</span></Notice>}
-      <Card className={phase === "running" ? "" : "opacity-90"}>
-        <BigMetrics distanceM={snap?.distanceM ?? 0} durationS={Math.round((snap?.movingMs ?? 0) / 1000)} avgPace={snap?.avgPaceSPerKm ?? null} kcal={liveKcal} elevGain={snap?.elevation.gainM ?? null} elevSource={snap?.elevation.source} />
-        <div className="mt-5 grid grid-cols-2 gap-4 border-t border-line pt-4 sm:grid-cols-4">
-          <Stat label="Ritmo atual" value={formatPace(snap?.currentPaceSPerKm)} unit="min/km" />
-          <Stat label="Velocidade" value={snap?.currentSpeedKmh != null ? snap.currentSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 }) : "—"} unit="km/h" hint={snap?.avgSpeedKmh != null ? `média ${snap.avgSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 })}` : undefined} />
-          <Stat label="Altitude" value={snap?.elevation.currentAltM != null ? Math.round(snap.elevation.currentAltM) : "—"} unit={snap?.elevation.currentAltM != null ? "m" : undefined} />
-          <Stat label="Último km" value={snap?.splits.filter((s) => !s.partial).at(-1) ? formatPace(snap!.splits.filter((s) => !s.partial).at(-1)!.paceSPerKm) : "—"} unit="min/km" />
-        </div>
-      </Card>
-      <RouteMap points={mapPoints} follow={phase === "running"} height={260} />
-      <div className="sticky bottom-20 z-30 flex gap-3 lg:bottom-4">
-        {phase === "running" ? (
-          <Button size="lg" variant="secondary" className="flex-1" onClick={pause}><Pause className="size-5" aria-hidden />Pausar</Button>
-        ) : (
-          <Button size="lg" className="flex-1" onClick={resume}><Play className="size-5" aria-hidden />Continuar</Button>
-        )}
-        <Button size="lg" variant="danger" className="flex-1" onClick={finish}><Square className="size-5" aria-hidden />Finalizar</Button>
+    <div className="space-y-5">
+      {header}{optionsSheet}
+      {weak && phase === "running" && <Notice kind="warn" title="GPS fraco"><span className="flex items-center gap-2"><TriangleAlert className="size-4 shrink-0" aria-hidden />A distância pode ficar imprecisa. Procure um local aberto, longe de prédios altos.</span></Notice>}
+      <BigMetrics distanceM={snap?.distanceM ?? 0} durationS={Math.round((snap?.movingMs ?? 0) / 1000)} avgPace={snap?.avgPaceSPerKm ?? null} kcal={liveKcal} elevGain={snap?.elevation.gainM ?? null} elevSource={snap?.elevation.source} />
+      {mapBlock(mapPoints, { follow: follow && phase === "running" })}
+      <MiniStats items={[{ icon: Gauge, label: "Vel. média", value: snap?.avgSpeedKmh != null ? `${snap.avgSpeedKmh.toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km/h` : "—" }, { icon: Medal, label: "Melhor ritmo", value: bestPace != null ? `${formatPace(bestPace)} min/km` : "—" }, { icon: Mountain, label: "Ganho de elev.", value: snap?.elevation.gainM != null ? `+${Math.round(snap.elevation.gainM)} m` : "—" }]} />
+      <p className="text-center text-sm text-muted">Ritmo atual <b className="tnum text-fg">{formatPace(snap?.currentPaceSPerKm)}</b> min/km · Altitude <b className="tnum text-fg">{snap?.elevation.currentAltM != null ? `${Math.round(snap.elevation.currentAltM)} m` : "—"}</b></p>
+      <div className="sticky bottom-[118px] z-30 flex gap-3">
+        {phase === "running" ? <Button size="lg" variant="secondary" className="flex-1 shadow-lg" onClick={pause}><Pause className="size-5" aria-hidden />Pausar</Button> : <Button size="lg" className="flex-1 shadow-lg" onClick={resume}><Play className="size-5" aria-hidden />Continuar</Button>}
+        <Button size="lg" variant="danger" className="flex-1 bg-[#3a1f1c] shadow-lg" onClick={finish}><Square className="size-5" aria-hidden />Finalizar</Button>
       </div>
       {error && <Notice kind="error">{error}</Notice>}
     </div>

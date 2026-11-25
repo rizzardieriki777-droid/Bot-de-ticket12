@@ -28,7 +28,7 @@ export default async function DiaryAdd({ searchParams }: { searchParams: Promise
         <BarcodeLookup />
         {q && (results.length ? (
           <ul className="divide-y divide-line">{results.map((f) => (
-            <li key={f.id}><Link href={`/food/${f.id}?meal=${meal}`} className="flex items-center justify-between gap-3 py-3"><span className="min-w-0"><span className="block truncate font-semibold">{f.name}</span><span className="block truncate text-xs text-muted">{f.brand}</span></span><span className="tnum text-sm font-black">{f.kcal_100g != null ? Math.round(Number(f.kcal_100g)) : "—"} <span className="text-[10px] text-muted">kcal/100{f.per_unit}</span></span></Link></li>
+            <li key={f.id}><Link href={`/food/${f.id}?meal=${meal}`} className="flex items-center justify-between gap-3 py-3"><span className="min-w-0"><span className="block truncate font-semibold">{f.name}</span><span className="block truncate text-xs text-muted">{f.brand}</span></span><span className="tnum text-sm font-bold">{f.kcal_100g != null ? Math.round(Number(f.kcal_100g)) : "—"} <span className="text-[10px] text-muted">kcal/100{f.per_unit}</span></span></Link></li>
           ))}</ul>
         ) : <EmptyState title="Nada encontrado" description="Tente outro termo ou use o lançamento rápido abaixo." />)}
       </Card>

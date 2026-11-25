@@ -17,7 +17,7 @@ export function FoodCard({ food }: { food: Food }) {
         <p className="mt-0.5 text-[11px] text-muted">{CONFIDENCE_LABEL[food.confidence]}</p>
       </div>
       <div className="text-right">
-        <p className="tnum text-lg font-black">{food.kcal_100g != null ? Math.round(Number(food.kcal_100g)) : "—"}</p>
+        <p className="tnum text-lg font-bold">{food.kcal_100g != null ? Math.round(Number(food.kcal_100g)) : "—"}</p>
         <p className="text-[10px] font-bold uppercase tracking-wider text-muted">kcal/100{u}</p>
       </div>
     </Link>

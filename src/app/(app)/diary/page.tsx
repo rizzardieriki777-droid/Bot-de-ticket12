@@ -39,7 +39,7 @@ export default async function DiaryPage({ searchParams }: { searchParams: Promis
           {([["Calorias", eaten.kcal, goals?.kcal, "kcal"], ["Proteínas", eaten.protein, goals?.protein, "g"], ["Carboidratos", eaten.carbs, goals?.carbs, "g"], ["Gorduras", eaten.fat, goals?.fat, "g"]] as const).map(([l, v, g, u]) => (
             <div key={l}>
               <p className="text-[11px] font-bold uppercase tracking-wider text-muted">{l}</p>
-              <p className="tnum mt-1 text-2xl font-black">{Math.round(v)}<span className="ml-1 text-xs font-semibold text-muted">{g ? `/ ${g} ${u}` : u}</span></p>
+              <p className="tnum mt-1 text-2xl font-bold">{Math.round(v)}<span className="ml-1 text-xs font-semibold text-muted">{g ? `/ ${g} ${u}` : u}</span></p>
               <ProgressBar value={v} max={g ?? 0} className="mt-2 h-1.5" label={l} />
             </div>
           ))}

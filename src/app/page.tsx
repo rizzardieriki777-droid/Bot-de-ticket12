@@ -28,7 +28,7 @@ export default async function Home() {
       </nav>
       <section className="my-auto py-20">
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.3em] text-accent">Fitness · Nutrição · Performance</p>
-        <h1 className="max-w-3xl text-5xl font-black leading-[0.95] tracking-tight sm:text-7xl">
+        <h1 className="max-w-3xl text-5xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
           Seu corpo em movimento. <span className="bg-brand px-2 text-ink">Medido de verdade.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted">
@@ -42,7 +42,7 @@ export default async function Home() {
       <section className="grid gap-3 sm:grid-cols-2">
         {features.map(([t, d]) => (
           <div key={t} className="rounded-card border border-line bg-surface p-5">
-            <h2 className="font-black">{t}</h2>
+            <h2 className="font-bold">{t}</h2>
             <p className="mt-1 text-sm text-muted">{d}</p>
           </div>
         ))}
